@@ -33,6 +33,11 @@
   `refactoring-ui` (wondelai/skills) and `web-quality-audit`
   (addyosmani/web-quality-skills). `matt-pocock-typescript` does not exist on
   this machine and was dropped from the loadout rather than named as a ghost.
+- **Coverage audit closed one real gap:** GEMINI §6 Strict-TS pipeline
+  (husky/eslint/prettier, never bypass the compiler) had zero presence in
+  v1.0.0; now a bullet in `## 6`. Full concept audit run against all six
+  sources (§15 lists the only remaining absences: the dual-log, the OpenSpec
+  managed block, project-specific material).
 - **Conflict noted, not silently resolved:** GEMINI §8 says validation is
   optional and failures must not halt progress; §6 binary truth wins — a red
   build is never hand-off. The April "fail closed" and August "recover first"

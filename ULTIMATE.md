@@ -192,6 +192,9 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   present a red build as hand-off.
 - **Red/green repro for bugs.** Failing repro first (exit 1); smallest
   precise fix; same repro green (exit 0).
+- **Strict-TS pipeline on every web project** — ↔ GEMINI.md §6. `husky`,
+  `eslint` and `prettier` are configured, not optional; never bypass the TS
+  compiler, and never silence it with `any` — type the boundary instead.
 - **Cheap first.** Default verification channel is unit tests + lint +
   typecheck (strict `tsc`; `oxc`/`oxlint` is the default linter on JS/TS,
   driving correctness to zero with strict TS). Browser, device or E2E is
