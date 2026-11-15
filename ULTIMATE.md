@@ -534,6 +534,27 @@ gitGraph
     merge feature
 ```
 
+## 16. Failure signatures — iOS device build & Spotify auth — ← earworm, 2026-11-15
+
+Fast triage index. Never debug JS or signing before these five lines are
+cleared, in this order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
+
+| Signature | Cause | Fix |
+|---|---|---|
+| `Unable to find a destination matching …` | CoreDevice tunnel down | An **active VPN** owns the route and blocks local traffic. `mullvad status`; `netstat -rn -f inet \| head -3` — default must not be `utun*` |
+| Device `unavailable`, no trust prompt | same | Disconnect the VPN, then unplug/replug; the prompt appears only once the tunnel can form |
+| `CoreDeviceError 4000` | same | VPN. Resetting trust cannot fix it |
+| `profile … doesn't include signing certificate` | cached `.mobileprovision` predates the keychain certificate | delete it from `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, rebuild with provisioning updates |
+| `Automatic signing is disabled` | `CODE_SIGN_STYLE` unset in the generated project | set `Automatic` (config plugin). `-allowProvisioningUpdates` alone cannot fix it |
+| Wrong team id | the CN `(XXXXXXXXXX)` is a **certificate id**, not a team | read `OU=` from `security find-certificate -c "Apple Development" -p \| openssl x509 -noout -subject` |
+| Spotify `GET /v1/me → 403` with a valid user token | app in Development Mode, account not allowlisted — or signed in as a different account | Dashboard → Settings → User Management |
+
+Two rules that generalise beyond iOS: a generated native project can silently
+drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin
+every signing input in the JS config and re-verify the generated output; and an
+error that reports only a status code is a defect — surface the provider's
+stated reason.
+
 ---
 *This mandate is foundational. User instruction overrides it at every level;
 project rules outrank it next; it outranks harness defaults. We are
