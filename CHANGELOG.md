@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-11-15 — v1.1.0 — frontier verified, wired globally
+
+- **Frontier re-verified before editing.** All four rule files are byte-identical
+  to their v1.0.0 merge state (`git diff 871dbb5..HEAD -- AGENTS.md`,
+  `a3bd625..HEAD -- GEMINI.md`, `0b9ad30..HEAD -- AGENTS.md`,
+  `e082d53..HEAD -- CLAUDE.md` all empty). Only README/CHANGELOG/archive moved.
+  Provenance table now cites the current heads.
+- **Wired, not archived.** `~/.gemini/GEMINI.md`,
+  `~/.config/opencode/AGENTS.md` and `~/.claude/CLAUDE.md` repoint here; the
+  three lineage repos keep their own copies and no longer fill a load path.
+  Pre-edit root snapshotted as `archive/ULTIMATE.seniks-MacBook-Air-2026-11-15.v1.0.0.md`.
+- **Added from the lineages (v1.0.0 dropped them):**
+  - `## 2` Distillation as the second loss function (report the size; distil,
+    don't compress; name the floor).
+  - `## 5` Autonomous bug fixing (fix the loop, zero context switches).
+  - `## 7` Canonical picks — duplicate skill names resolved against what is
+    actually installed — and the curated-core loadout.
+  - `## 13` Session modes (teacher / student) — a mode switch without saying
+    so is the defect.
+  - `## 14` The ledger (one per project; `tasks.md` when OpenSpec is in use,
+    else `tasks/todo.md`; corrections → `tasks/lessons.md`).
+- **`## 12` governance** gains the lineage & archive policy (keep every copy,
+  root = frontier, archive never moves, merges are snapshot-first) and the
+  rule that wiring is verified with `readlink -f` / `cmp -s`, never recalled.
+- **`## 15` harness deltas renamed** from `## 13` and corrected against the
+  machine: no MDN or Dart MCP exists here; `expo` remote needs login plus
+  `opencode mcp auth expo`; `rea` and `sequential_thinking` time out and are
+  unavailable; connected set is `fff`, `argent`, `context7`, `chrome-devtools`,
+  `expo-local`, `maestro`.
+- **Catalog completed to match the curated core:** installed
+  `refactoring-ui` (wondelai/skills) and `web-quality-audit`
+  (addyosmani/web-quality-skills). `matt-pocock-typescript` does not exist on
+  this machine and was dropped from the loadout rather than named as a ghost.
+- **Conflict noted, not silently resolved:** GEMINI §8 says validation is
+  optional and failures must not halt progress; §6 binary truth wins — a red
+  build is never hand-off. The April "fail closed" and August "recover first"
+  lines stay merged as: recover and document, stop only when unrecoverable.
+
 ## 2026-11-15 — v1.0.0
 
 - **Merged from six sources** (full table in README; all copies preserved in

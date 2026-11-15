@@ -15,8 +15,8 @@ files outrank it.
 ## Lineage & archive policy
 
 - **Keep every copy.** Nothing is deleted; the sources live byte-identical in
-  their own repos (`AGENTS.md` repo @ 871dbb5 · `GEMINI.md` repo @ a3bd625 ·
-  `opencode-setup` @ 0b9ad30 · `CLAUDE.md` repo @ e082d53, plus the two
+  their own repos (`AGENTS.md` repo @ 3b2e6bc · `GEMINI.md` repo @ 8c53bfa ·
+  `opencode-setup` @ 4b8624f · `CLAUDE.md` repo @ 7e1ed4c, plus the two
   archived local files in its `archive/`). This repo is a pure merge.
 - **The root file is the frontier.** Frontiers move forward; `archive/` never
   does.
@@ -26,15 +26,33 @@ files outrank it.
 - **Merges are owner-gated and snapshot-first.** Propose → quote diff →
   yes → snapshot pre-merge root into `archive/` in the same change.
 - **Harness deltas are minimal and tagged.** One shared mandate; only
-  `## 13` varies by tool.
+  `## 15` varies by tool.
 
-## Wiring (nothing loads this file yet)
+## Wiring (live)
 
-Not loaded by any harness on seniks-MacBook-Air. To opt in per project, put a
-project `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` with a one-line pointer in the
-project root. To opt in globally on a device, owner-gated: repoint
-`~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md` or `~/.claude/CLAUDE.md`
-at this clone (each is a one-file change; the others keep their repos).
+All three global load paths resolve here on seniks-MacBook-Air since
+2026-11-15:
+
+```bash
+~/.gemini/GEMINI.md          -> ~/Desktop/ULTIMATE.md/ULTIMATE.md
+~/.config/opencode/AGENTS.md -> ~/Desktop/ULTIMATE.md/ULTIMATE.md
+~/.claude/CLAUDE.md          -> ~/Desktop/ULTIMATE.md/ULTIMATE.md
+```
+
+Install on another device (owner-gated, one file per harness):
+
+```bash
+gh repo clone stussysenik/ULTIMATE.md ~/Desktop/ULTIMATE.md
+ln -sfn ~/Desktop/ULTIMATE.md/ULTIMATE.md ~/.gemini/GEMINI.md
+ln -sfn ~/Desktop/ULTIMATE.md/ULTIMATE.md ~/.config/opencode/AGENTS.md
+ln -sfn ~/Desktop/ULTIMATE.md/ULTIMATE.md ~/.claude/CLAUDE.md
+readlink -f ~/.gemini/GEMINI.md ~/.config/opencode/AGENTS.md ~/.claude/CLAUDE.md
+```
+
+Verify, don't assume (§0): `readlink -f` names one file three times and
+`cmp -s` against this clone exits 0. Lineage repos keep their own copies and
+no longer fill a load path. Project `AGENTS.md`/`CLAUDE.md` files stay in the
+project root and carry deltas only.
 
 ## Change protocol
 
@@ -44,5 +62,6 @@ section whose source moved is re-tagged, never hand-patched.
 
 ## Status
 
-Seeded 2026-11-15 (v1.0.0) from six sources; see CHANGELOG for merge
-decisions and exclusions. Unwired by design until the owner says otherwise.
+v1.1.0 (2026-11-15): six-source merge, frontier re-verified, wired as the
+global load path for all three harnesses. See CHANGELOG for merge decisions,
+additions and exclusions.

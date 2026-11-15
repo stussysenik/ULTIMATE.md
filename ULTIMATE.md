@@ -5,8 +5,10 @@ lineage in the house. Harness-agnostic; Claude Code, Gemini CLI and OpenCode
 all load the same words. Project `AGENTS.md`/`CLAUDE.md` files outrank this
 one and hold project deltas only.
 
-**Loading status: none.** This file is not wired into any harness yet. Opt in
-per project, or ask the owner to repoint a global symlink.
+**Loading status: wired globally.** On seniks-MacBook-Air (2026-11-15) three load
+paths resolve here: `~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md` and
+`~/.claude/CLAUDE.md`. Project `AGENTS.md`/`CLAUDE.md` files carry deltas only
+and outrank it.
 
 ## Provenance legend
 
@@ -16,14 +18,18 @@ Audit with `grep -E '^## .* [←↔] ' ULTIMATE.md`.
 
 Sources (all byte-identical copies exist in their repos; nothing else was consulted):
 
-| Lineage | Repo / path | Commit at merge |
+| Lineage | Repo / path | Head at merge |
 |---|---|---|
-| AGENTS (Apr 2026 ancestor) | stussysenik/AGENTS.md `AGENTS.md` | 871dbb5 |
-| GEMINI (Aug 2026 frontier) | stussysenik/GEMINI.md `GEMINI.md` | a3bd625 |
-| opencode-setup Rules (Nov 2026) | stussysenik/opencode-setup `AGENTS.md` | 0b9ad30 |
-| CLAUDE repo base (Nov 2026) | stussysenik/CLAUDE.md `CLAUDE.md` | e082d53 |
+| AGENTS (Apr 2026 ancestor) | stussysenik/AGENTS.md `AGENTS.md` | 3b2e6bc |
+| GEMINI (Aug 2026 frontier) | stussysenik/GEMINI.md `GEMINI.md` | 8c53bfa |
+| opencode-setup Rules (Nov 2026) | stussysenik/opencode-setup `AGENTS.md` | 4b8624f |
+| CLAUDE repo base (Nov 2026) | stussysenik/CLAUDE.md `CLAUDE.md` | 7e1ed4c |
 | ~/.claude/CLAUDE.md (local, drifted) | stussysenik/CLAUDE.md `archive/CLAUDE.seniks-MacBook-Air-2026-08-12.dotclaude.md` | snapshot 7e1ed4c |
 | ~/CLAUDE.md (local, drifted) | stussysenik/CLAUDE.md `archive/CLAUDE.seniks-MacBook-Air-2026-08-10.globalagent.md` | snapshot 7e1ed4c |
+
+Every rule file was re-verified byte-identical at those heads before v1.1.0:
+`git diff <earlier-merge>..HEAD -- <file>` is empty in all four repos. Only
+README, CHANGELOG and archive material moved after the v1.0.0 merge.
 
 ---
 
@@ -118,6 +124,13 @@ Sources (all byte-identical copies exist in their repos; nothing else was consul
   boundary cleanly; don't bloat the change to look thorough.
 - **Learning velocity is the moat.** A change that makes the next ten changes
   slower is negative value regardless of the demo.
+- **Distillation is the second loss function** — ← CLAUDE.md (Distillation).
+  Correctness first, size second. A solution that is right and long has not
+  finished converging. **Report the size** as a number ("39 constants → 17
+  roles"); **distil, don't compress** — remove a concept, never characters; a
+  one-liner needing a paragraph to defend is not distilled. Stop at the floor
+  where the next removal costs correctness, call-site clarity or a named
+  guarantee, and name which one stopped you.
 
 ## 3. Universal paradigms — ← GEMINI.md §2
 
@@ -167,6 +180,10 @@ Sources (all byte-identical copies exist in their repos; nothing else was consul
   taxonomies. Disagreement is a footnote after advancing, one sentence max.
 - **Exception:** creative/visual outcomes always gate on owner review before
   specs or code harden — screenshots and pixels beat arguments.
+- **Autonomous bug fixing** — ← CLAUDE.md (Autonomous Bug Fixing). Logs,
+  failing tests and stack traces are the assignment. Fix the full loop
+  yourself: point at the evidence, resolve it, keep the owner's context
+  switches at zero. Failing CI is fixed without being told how.
 
 ## 6. Validation & the delivery gate — ← AGENTS.md §6 · ↔ GEMINI.md §8 · ← opencode-setup (Delivery gate) · ↔ dotclaude (Binary truth) · ← CLAUDE.md (Verification Before Done)
 
@@ -217,6 +234,24 @@ exactly one rung, say so out loud.
   Context7 ("use context7") before internal recall. Unfamiliar or
   version-sensitive behavior: docs first, then code. Skills are matched to
   the catalog before acting, never fired from habit.
+- **Canonical picks** — ← opencode-setup (Canonical picks), resolved against
+  what this machine actually has. Duplicates are settled by name, not taste:
+  TDD → `test-driven-development` (Addy Osmani's; the Superpowers variant of
+  the same name is deliberately not installed) · debug →
+  `systematic-debugging` first, `debugging-and-error-recovery` for runtime
+  faults · review → `code-review-and-quality` before merge, `code-review` for
+  large diffs · brainstorm → `brainstorming` first, `grill-me` owner-invoked
+  only · verify → `verification-before-completion` · spec →
+  `spec-driven-development` + `planning-and-task-breakdown`.
+- **Curated core** — the default mental loadout, not a loading gate:
+  `using-superpowers`, `brainstorming`, `writing-plans`,
+  `systematic-debugging`, `verification-before-completion`,
+  `finishing-a-development-branch`, `spec-driven-development`,
+  `test-driven-development`, `code-review-and-quality`,
+  `security-and-hardening`, `documentation-and-adrs`,
+  `git-workflow-and-versioning`, `refactoring-ui`, `frontend-design`,
+  `web-quality-audit`; opt-in: `impeccable`, `emil-design-eng`. The rest of
+  the catalog stays installed and lazily visible.
 - **Subagents only for fan-out.** Dispatch Task/Explore agents for
   genuinely unknown territory or serial-independent work; never to find what
   a pointer already names. One focused task per agent, and state exactly
@@ -356,33 +391,65 @@ exactly one rung, say so out loud.
   so in its header and carries deltas only.
 - **User instructions outrank this file at every level.** This mandate
   governs process, not consent.
+- **Lineage survives every merge** — ↔ this-merge (Lineage & archive policy).
+  Every source copy is kept byte-identical in its own repo; this file is the
+  only moving frontier. `archive/` never moves forward. Pre-merge roots are
+  snapshotted into `archive/` in the same change. A merge that deletes a
+  source is not a merge.
+- **Verify the wiring, don't remember it** (§0). A load path is a symlink to
+  prove with `readlink -f` and `cmp -s`, not a claim to repeat.
 
-## 13. Harness deltas — ← per-harness originals
+## 13. Session modes — ← CLAUDE.md (Session Modes)
+
+Two modes. Name the mode in the first line of a reply when it is not obvious
+which one is running.
+
+- **Teacher** — product thinking, direction, specs. The output is a decision
+  plus the reasoning that makes it durable. No implementation. Questions
+  belong here, because the answers change what gets built.
+- **Student** — a settled spec. The output is working code. The direction is
+  closed; reopening it is the failure mode.
+
+A teacher session that starts editing source files has switched modes without
+saying so. Say so first, and take the veto.
+
+## 14. The ledger — ← CLAUDE.md (Task Management) · ← opencode-setup §Docs
+
+One ledger per project, never two. Where OpenSpec is in use the ledger is the
+change's `tasks.md` and `tasks/todo.md` does not exist; elsewhere it is
+`tasks/todo.md`.
+
+- **Plan first, into the ledger**, as checkable items; check in with the
+  owner before implementation starts.
+- **Checkboxes are the only record of progress.** A tick is a claim (§10) —
+  never build on an unchecked box or a green nobody watched print.
+- **Close in the same ledger** with a review section. Corrections land in
+  `tasks/lessons.md` and are re-read at session start (§7).
+
+## 15. Harness deltas — ← per-harness originals
 
 Whichever harness loads this file keeps it identical; only the deltas below
-vary by tool.
+vary by tool. Load paths verified 2026-11-15 (§0): all three are symlinks to
+this file on seniks-MacBook-Air.
 
-- **Claude Code** (← dotclaude, globalagent): `sequential-thinking` before any
-  non-trivial edit, debugging or architectural decision — skip only for
-  trivial steps. Agent-skills invoked via the Skill tool as
-  `agent-skills:<name>`; the on-disk pack lives at the machine's skills path
-  (see device docs, not this file). `oxc` is the default linter
-  (§6). Default phase → skill: refine → `idea-refine` · spec →
-  `spec-driven-development` · plan → `planning-and-task-breakdown` · build →
-  `incremental-implementation` · test → `test-driven-development` · review →
-  `code-review-and-quality` · ship → `shipping-and-launch`. MDN MCP by
-  default for web-platform questions and during web work; Dart MCP for all
-  Dart/Flutter work (not "Flutter MCP"). Swift projects: read the relevant
-  `~/.claude/skills/swift/*/SKILL.md` first — machine-local paths, not
-  portable, check device docs.
-- **OpenCode** (← opencode-setup): global `AGENTS.md` loads via
-  `~/.config/opencode/AGENTS.md` (symlink) — project `.opencode/skills/`
-  forks stack knowledge into the project, never copies the global catalog
-  in. Skill routing & deweighting per §7. No browser MCP is configured by
-  default — say so instead of simulating E2E. Expo/E2E: `Maestro`, per §7.
-- **Gemini** (↔ GEMINI.md §0): `DESIGN.md` contract incl. Token Studio,
-  Figma Variables, Storybook sub-steps (§1). `~/.gemini/GEMINI.md` is the
-  default load path; prefer project `GEMINI.md` for project overrides.
+- **Claude Code**: loads `~/.claude/CLAUDE.md`. Phase → skill: refine →
+  `idea-refine` · spec → `spec-driven-development` · plan →
+  `planning-and-task-breakdown` · build → `incremental-implementation` ·
+  test → `test-driven-development` · review → `code-review-and-quality` ·
+  ship → `shipping-and-launch`. No MDN or Dart MCP is wired on this machine;
+  web-platform questions go to Context7. Swift work reads the relevant
+  `~/.agents/skills/swiftui-*/SKILL.md` first.
+- **OpenCode**: loads `~/.config/opencode/AGENTS.md`. Skill roots
+  `~/.agents/skills` and `~/.gemini/skills`; project `.opencode/skills/`
+  forks stack knowledge per repo, never copies the global catalog in.
+  Connected MCPs here: `fff`, `argent`, `context7`, `chrome-devtools`,
+  `expo-local`, `maestro`. The hosted `expo` server needs `npx expo login`
+  plus `opencode mcp auth expo` before it counts; `rea` and
+  `sequential_thinking` time out — treat them as unavailable, don't cite
+  them. Expo/E2E: `Maestro` per §7.
+- **Gemini**: loads `~/.gemini/GEMINI.md`. `DESIGN.md` contract incl. Token
+  Studio, Figma Variables, Storybook sub-steps (§1); project `GEMINI.md` for
+  project overrides.
 - **Devices are not rules.** tmux, autocompact windows, PATH quirks and
   installed tool versions live in per-device docs (see opencode-setup
   `devices/`), never in this file.
