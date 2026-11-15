@@ -1,0 +1,29 @@
+# JOURNAL — ULTIMATE.md
+
+Append-only. Why the mandate reads as it does; entries are never rewritten.
+
+## 2026-11-15 — Failure index seeded from the earworm device build
+
+- Added §16 as a four-column triage index (`domain | signature | cause | fix`)
+  instead of prose, so a known failure is executed from a row rather than
+  re-derived.
+- Seeded from a session that lost hours to: an active Mullvad VPN killing the
+  CoreDevice USB tunnel, a cached wildcard provisioning profile that held none
+  of the keychain certificates, an unset `CODE_SIGN_STYLE` silently blocking
+  automatic provisioning, and a certificate id (`Q7M42X7722`) misread as the
+  team id.
+- Undo: revert commit `a6111f0`.
+
+## 2026-11-15 — The learning loop added (§17)
+
+- §16 became a general index (Domain column; the earworm rows are the seed) and
+  §17 defines the loop: lookup before diagnosis, record in the same session as
+  the fix, delete superseded rows, cap at ~40 rows and graduate overflow into
+  repo runbooks.
+- Owner grant recorded: agents append index rows on their own authority; every
+  other edit still follows §12's propose → exact diff → yes protocol. §11's
+  append-only rule now carves out the index only; git history remains its log.
+- Reason: this file is loaded by Claude Code, Gemini CLI and OpenCode on every
+  session (three symlinks re-verified against §0), so an in-file index is the
+  only memory guaranteed to be in context before the first command.
+- Undo: revert this commit.

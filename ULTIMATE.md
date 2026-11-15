@@ -534,26 +534,51 @@ gitGraph
     merge feature
 ```
 
-## 16. Failure signatures — iOS device build & Spotify auth — ← earworm, 2026-11-15
+## 16. Failure signatures — the triage index — ← earworm (seed), 2026-11-15
 
-Fast triage index. Never debug JS or signing before these five lines are
-cleared, in this order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
+Fast triage index; the seeded rows come from the earworm device build. Never
+debug JS or signing before the transport and signing rows are cleared, in this
+order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 
-| Signature | Cause | Fix |
-|---|---|---|
-| `Unable to find a destination matching …` | CoreDevice tunnel down | An **active VPN** owns the route and blocks local traffic. `mullvad status`; `netstat -rn -f inet \| head -3` — default must not be `utun*` |
-| Device `unavailable`, no trust prompt | same | Disconnect the VPN, then unplug/replug; the prompt appears only once the tunnel can form |
-| `CoreDeviceError 4000` | same | VPN. Resetting trust cannot fix it |
-| `profile … doesn't include signing certificate` | cached `.mobileprovision` predates the keychain certificate | delete it from `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, rebuild with provisioning updates |
-| `Automatic signing is disabled` | `CODE_SIGN_STYLE` unset in the generated project | set `Automatic` (config plugin). `-allowProvisioningUpdates` alone cannot fix it |
-| Wrong team id | the CN `(XXXXXXXXXX)` is a **certificate id**, not a team | read `OU=` from `security find-certificate -c "Apple Development" -p \| openssl x509 -noout -subject` |
-| Spotify `GET /v1/me → 403` with a valid user token | app in Development Mode, account not allowlisted — or signed in as a different account | Dashboard → Settings → User Management |
+| Domain | Signature | Cause | Fix |
+|---|---|---|---|
+| ios-device | `Unable to find a destination matching …` | CoreDevice tunnel down | An **active VPN** owns the route and blocks local traffic. `mullvad status`; `netstat -rn -f inet \| head -3` — default must not be `utun*` |
+| ios-device | Device `unavailable`, no trust prompt | same | Disconnect the VPN, then unplug/replug; the prompt appears only once the tunnel can form |
+| ios-device | `CoreDeviceError 4000` | same | VPN. Resetting trust cannot fix it |
+| ios-signing | `profile … doesn't include signing certificate` | cached `.mobileprovision` predates the keychain certificate | delete it from `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, rebuild with provisioning updates |
+| ios-signing | `Automatic signing is disabled` | `CODE_SIGN_STYLE` unset in the generated project | set `Automatic` (config plugin). `-allowProvisioningUpdates` alone cannot fix it |
+| ios-signing | Wrong team id | the CN `(XXXXXXXXXX)` is a **certificate id**, not a team | read `OU=` from `security find-certificate -c "Apple Development" -p \| openssl x509 -noout -subject` |
+| spotify | `GET /v1/me → 403` with a valid user token | app in Development Mode, account not allowlisted — or signed in as a different account | Dashboard → Settings → User Management |
 
 Two rules that generalise beyond iOS: a generated native project can silently
 drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin
 every signing input in the JS config and re-verify the generated output; and an
 error that reports only a status code is a defect — surface the provider's
 stated reason.
+
+## 17. The learning loop — how the index grows — ↔ this-merge (self-learning), 2026-11-15
+
+§16 is this file's memory, and this file is loaded into every session on this
+machine (three symlinks, verified §0) — so a row here is already in context
+before the first command. There is no second memory to remember to consult.
+
+- **Lookup precedes diagnosis.** Every failure — build, CI, device, auth,
+  runtime — starts by grepping the §16 index and `tasks/lessons.md` before the
+  first investigative command. A matching row is executed, not re-derived;
+  re-solving a recorded problem is the defect.
+- **Record in the same session as the fix.** One row per solved failure that
+  cost a wrong turn, had a non-obvious cause, or happened twice: `domain |
+  signature | cause | fix`. Cells stay under one line; a row that needs a
+  paragraph becomes a repo runbook (the `docs/ios-device-build.md` pattern) and
+  the row keeps only the pointer.
+- **The index is a view, not a log.** A superseded row is deleted, not
+  annotated — git history is its journal. Prune at every merge and keep the
+  index under ~40 rows; past that, rows graduate into their repo runbooks.
+
+Grant (owner, 2026-11-15): agents append index rows on their own authority;
+every other edit to this file still follows §12. This section carves only the
+index out of §11's append-only rule. An unproven row is a rumour — each cites
+the command or document that demonstrates it.
 
 ---
 *This mandate is foundational. User instruction overrides it at every level;
