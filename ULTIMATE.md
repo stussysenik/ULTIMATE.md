@@ -544,6 +544,7 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 |---|---|---|---|
 | ios-device | `Unable to find a destination matching …` | CoreDevice tunnel down | An **active VPN** owns the route and blocks local traffic. `mullvad status`; `netstat -rn -f inet \| head -3` — default must not be `utun*` |
 | ios-device | Device `unavailable`, no trust prompt | same | Disconnect the VPN, then unplug/replug; the prompt appears only once the tunnel can form |
+| ios-device | Phone **charges** but `ioreg -p IOUSB` shows no iPhone and no trust prompt ever appears | the link is **power-only** — charge-only cable, dock or display port, or macOS accessory permission | charging proves nothing about data. Use the known-good data cable straight into the Mac; the `ioreg` node must exist before a prompt can |
 | ios-device | `CoreDeviceError 4000` | same | VPN. Resetting trust cannot fix it |
 | ios-signing | `profile … doesn't include signing certificate` | cached `.mobileprovision` predates the keychain certificate | delete it from `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, rebuild with provisioning updates |
 | ios-signing | `Automatic signing is disabled` | `CODE_SIGN_STYLE` unset in the generated project | set `Automatic` (config plugin). `-allowProvisioningUpdates` alone cannot fix it |

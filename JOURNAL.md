@@ -39,3 +39,14 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   the index distinguishes them without guessing — the exact failure mode the
   index exists to prevent.
 - Undo: revert this commit.
+
+## 2026-11-15 — New row: power-only USB link
+
+- The "no trust prompt" row assumed a VPN. A second, distinct signature now
+  exists: the phone **charges** (power pins fine) while `ioreg -p IOUSB` lists no
+  iPhone at all, so `devicectl` says `unavailable` and no prompt can ever fire.
+  Cause is a power-only link: charge-only cable, dock/display port, or macOS
+  accessory permission.
+- Rule recorded with it: charging proves nothing about data; the `ioreg` node is
+  the first evidence gate, before `devicectl`, before trust, before any JS.
+- Undo: revert this commit.
