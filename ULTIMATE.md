@@ -548,7 +548,8 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 | ios-signing | `profile … doesn't include signing certificate` | cached `.mobileprovision` predates the keychain certificate | delete it from `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, rebuild with provisioning updates |
 | ios-signing | `Automatic signing is disabled` | `CODE_SIGN_STYLE` unset in the generated project | set `Automatic` (config plugin). `-allowProvisioningUpdates` alone cannot fix it |
 | ios-signing | Wrong team id | the CN `(XXXXXXXXXX)` is a **certificate id**, not a team | read `OU=` from `security find-certificate -c "Apple Development" -p \| openssl x509 -noout -subject` |
-| spotify | `GET /v1/me → 403` with a valid user token | app in Development Mode, account not allowlisted — or signed in as a different account | Dashboard → Settings → User Management |
+| spotify | `403 … Active premium subscription required for the owner of the app` | the account that **created the app** has no active Premium (policy since late 2025); end users need none | Premium on the owning account; a status change can take hours. Prove it with `curl -u "$CID:$SEC" -d grant_type=client_credentials https://accounts.spotify.com/api/token` then any endpoint |
+| spotify | `403 … user is not registered` | Development Mode allowlist — a *different* message | Dashboard → Settings → User Management |
 
 Two rules that generalise beyond iOS: a generated native project can silently
 drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin

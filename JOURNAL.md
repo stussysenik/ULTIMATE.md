@@ -27,3 +27,15 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   session (three symlinks re-verified against §0), so an in-file index is the
   only memory guaranteed to be in context before the first command.
 - Undo: revert this commit.
+
+## 2026-11-15 — Spotify row corrected: Premium, not allowlist
+
+- The seeded spotify row guessed the Development Mode allowlist. The real
+  message is `Active premium subscription required for the owner of the app`:
+  since late 2025 the account that created the Developer Dashboard app needs an
+  active Premium subscription, or every Web API call 403s before auth and
+  scopes are even considered.
+- Split into two signature-first rows (premium vs "user is not registered") so
+  the index distinguishes them without guessing — the exact failure mode the
+  index exists to prevent.
+- Undo: revert this commit.
