@@ -50,3 +50,11 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Rule recorded with it: charging proves nothing about data; the `ioreg` node is
   the first evidence gate, before `devicectl`, before trust, before any JS.
 - Undo: revert this commit.
+
+## 2026-11-15 — Row: No script URL / black app
+
+- Recorded the Expo dev-build failure where a reachable-packager probe fails:
+  `No script URL provided … unsanitizedScriptURLString = (null)`. Cause is
+  network identity (different Wi-Fi/subnet) or Local Network permission, which
+  cannot even be requested without `NSLocalNetworkUsageDescription`.
+- Undo: revert this commit.
