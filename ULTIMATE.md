@@ -411,6 +411,11 @@ exactly one rung, say so out loud.
   states each in one line with a one-line why — the owner vetoes instead of
   being asked. Only surface a question at genuine one-way doors, stripped
   down with a pick and a fork.
+- **Publishing is an owner gate.** Pushing to a remote, opening a PR, and
+  replying to reviewers require explicit owner authorization in that turn.
+  Scope approval is not publishing approval. The owner writes the PR message;
+  the agent may draft it for review but never posts it. Owner instruction
+  2026-11-16.
 - **Credit-spending cloud jobs are the one-way door.** Announce before
   running `eas build`, `eas submit`, or any EAS workflow that queues a build
   job — name the command and why, then wait. Read-only EAS queries and
