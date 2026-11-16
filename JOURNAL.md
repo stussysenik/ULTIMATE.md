@@ -133,3 +133,14 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Added to §10. This fixes delivery, not content: the payload was right but hard
   to lift and run verbatim. The one-sentence framing ceiling still applies.
 - Undo: revert this commit.
+
+## 2026-11-16 — §10: all generated text is line-separated
+
+- Owner tightened the rule: not just commands and exact text but every generated
+  response gets several short lines — one statement or item per line, blank line
+  between distinct items. Commands still carry their working directory in a code
+  block.
+- Supersedes the `deliverables get their own lines` entry above; the §10 bullet is
+  replaced, not duplicated (one fact, one home). The five-sentence ceiling still
+  counts sentences, not lines.
+- Undo: revert this commit.
