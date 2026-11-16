@@ -71,3 +71,26 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   flag outlives the thing it described — re-arm on identity change, not on
   mount.
 - Undo: revert this commit.
+
+## 2026-11-16 — §11/§14: LEARNING.md and DOCS.md protocols
+
+- Owner asked for two new standing doc roles, usable in every repo: a
+  `LEARNING.md` for durable owner knowledge and a `DOCS.md` as the developer's
+  board, then "let's commit this to ULTIMATE.md".
+- §11 now names six roles: README = what, DOCS = the developer's board,
+  journal = why, the rules file = by what rules, LEARNING = the learning log.
+  `LEARNING.md` is append-only; one dated line per learning; supersession by a
+  new line, never an edit. It is knowledge, not decisions (§8), failure rows
+  (§16) or agent-correction memory (`tasks/lessons.md`, §7).
+- `DOCS.md` displaces the `progress` role: one file, `## Active` mutable
+  (active issues, roadmap, in-flight progress) + `## Tasks` append-only,
+  dated; a tick is a claim and a checked task is never edited out. Outside
+  OpenSpec, §14's ledger is now `DOCS.md#Tasks` — `tasks/todo.md` retired.
+- New hands-off rule (owner, same session): files the owner writes by hand —
+  TODO.md, notes, drafts, any manual .md — are never edited, rewritten or
+  migrated by the agent without asking first; a repo with such files names
+  them in its rules file. This generalizes the TODO.md carve-out; it is the
+  owner vetoing silent file ownership, and it applies house-wide.
+- One consistency edit rode along: §11's "Views are mutable (README, progress)"
+  now reads "(README, DOCS)" — naming `progress` there would contradict the
+  displacement. Undo: revert this commit.

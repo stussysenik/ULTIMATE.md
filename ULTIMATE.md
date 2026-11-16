@@ -360,10 +360,27 @@ exactly one rung, say so out loud.
 
 ## 11. Docs & update-in-place — ← opencode-setup (Docs) · ← CLAUDE.md (Update In Place)
 
-- **Four roles.** README = what; progress = where; journal = why; the rules
-  file = by what rules. Names may differ per repo; the role is announced in
-  the title line.
-- **Views are mutable** (README, progress) and rewritten freely — the journal
+- **Six roles.** README = what; DOCS = the developer's board; journal = why;
+  the rules file = by what rules; LEARNING = the learning log. Names may
+  differ per repo; the role is announced in the title line.
+- **LEARNING.md — the learning log.** Append-only; one dated line per
+  learning (`YYYY-MM-DD — <what you now know>`). A changed mind is a new
+  line marking the old one superseded; never an edit. Knowledge, not
+  decisions (§8), not failure rows (§16), not agent-correction memory
+  (`tasks/lessons.md`, §7). Created on demand, not by default.
+- **DOCS.md — the developer's board.** One file, two sections.
+  `## Active` — mutable, rewritten in place: latest active issues, roadmap,
+  in-flight progress. `## Tasks` — append-only, dated: every task opened and
+  closed; a tick is a claim (§10) and a checked task is never edited out;
+  supersession marks, never deletion. Displaces the `progress` role — a
+  repo keeps DOCS.md or progress, never both.
+- **Owner-kept manual markdown is hands-off.** Files the owner writes by
+  hand — TODO.md, notes, drafts, any manual .md — are never edited,
+  rewritten or migrated by the agent. Ask first, every time; the question
+  costs one round, the wrong edit costs the owner's file. A repo with
+  such files names them in its rules file so the exception survives
+  every session.
+- **Views are mutable** (README, DOCS) and rewritten freely — the journal
   is their source of truth. **Journal and the rules file are append-only** —
   a changed mind is a new entry marking supersession; the log never forgets.
 - **Undeclared docs default append-only.** Mutability is opt-in with an
@@ -419,8 +436,9 @@ saying so. Say so first, and take the veto.
 ## 14. The ledger — ← CLAUDE.md (Task Management) · ← opencode-setup §Docs
 
 One ledger per project, never two. Where OpenSpec is in use the ledger is the
-change's `tasks.md` and `tasks/todo.md` does not exist; elsewhere it is
-`tasks/todo.md`.
+change's `tasks.md`; elsewhere the ledger is the `## Tasks` section of
+`DOCS.md` (§11). An owner-kept TODO.md wins over both, per §11's hands-off
+rule.
 
 - **Plan first, into the ledger**, as checkable items; check in with the
   owner before implementation starts.
