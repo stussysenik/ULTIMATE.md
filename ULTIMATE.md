@@ -352,6 +352,10 @@ exactly one rung, say so out loud.
 - **Anti-slop commands express the opposite ban.** Findings are path-first
   one-liners; numbers over vibes; no restating the question; no summarising
   the obvious.
+- **Deliverables get their own lines.** Commands, exact text, and responses
+  handed to the owner each get their own line — commands in a code block,
+  with the working directory or target named. No inline narration between
+  items; one sentence of framing, never the payload buried in prose.
 - **Pre-send check.** (1) Count within the ceiling — whole reply. (2) A
   sharp 19-year-old follows every sentence — no undefined jargon. (3)
   Subtractive — proposed less than asked, or justified why not. (4) One

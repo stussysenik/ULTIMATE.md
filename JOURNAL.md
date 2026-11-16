@@ -123,3 +123,13 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   and `expo-secure-store` are native-only. The second row answers the owner's
   question — a release ships the native binary, so real users do sign in.
 - Undo: revert this commit.
+
+## 2026-11-16 — Rule: deliverables get their own lines
+
+- Owner directive after a reply buried two runnable commands in prose: commands,
+  exact text, and responses handed off each get their own line, with the working
+  directory or target named and no inline narration between items. Scoped from
+  commands to all owner-facing deliverables on the owner's follow-up.
+- Added to §10. This fixes delivery, not content: the payload was right but hard
+  to lift and run verbatim. The one-sentence framing ceiling still applies.
+- Undo: revert this commit.
