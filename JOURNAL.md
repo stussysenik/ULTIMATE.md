@@ -58,3 +58,16 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   network identity (different Wi-Fi/subnet) or Local Network permission, which
   cannot even be requested without `NSLocalNetworkUsageDescription`.
 - Undo: revert this commit.
+
+## 2026-11-16 — Audio rows: silent switch, load dead-lock, swap races
+
+- Added four `audio` rows to §16 from the earworm sound-fix session that were
+  never recorded: the ring/silent switch muting `expo-audio` without
+  `playsInSilentMode: true`, `playSource` gating on the `isLoaded` flag it
+  sets itself (a dead-lock), a latched `started` flag leaving the demo tone
+  over the resolved preview, and a `useAudioPlayer` recreation that inherited
+  `started` so the arriving source never played.
+- Each row is signature-first with a one-line fix. The shared pattern: a latched
+  flag outlives the thing it described — re-arm on identity change, not on
+  mount.
+- Undo: revert this commit.
