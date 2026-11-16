@@ -111,3 +111,15 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   rebuild. Pending owner verification — a GUI action this agent cannot run.
 - New row added to §16; existing VPN row left intact (it still holds when the
   device is `unavailable`). Undo: revert this commit.
+
+## 2026-11-16 — Rows: simulator device cap, native-only auth testing
+
+- Owner directive: always keep at most two simulator devices. Four orphaned
+  sims had cost 8.7 GB in earworm; deleting them did not lower reported free
+  space because the non-purgeable `com.apple.os.update-…` snapshot pins the
+  blocks until an OS update/restart.
+- Two rows added to §16: the simulator-bloat signature with the two-device cap,
+  and an `auth-testing` row recording that web is demo-only because `earworm://`
+  and `expo-secure-store` are native-only. The second row answers the owner's
+  question — a release ships the native binary, so real users do sign in.
+- Undo: revert this commit.
