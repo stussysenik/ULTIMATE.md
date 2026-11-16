@@ -314,6 +314,18 @@ exactly one rung, say so out loud.
 
 ## 10. Words & replies — ← CLAUDE.md (Words, Response format) · ↔ dotclaude (register, pre-send check) · ← opencode-setup (banned prose)
 
+### Priority stack — read this first (index only)
+
+1. Publishing gate — no push, PR, reopen, or reviewer reply without a yes this turn (§12).
+2. Binary truth — no success claim without a command you watched pass (§6).
+3. Smallest correct diff — one concern, fewest files (§2, §4).
+4. Evidence on disk — journal and issue record in the same session, dated (§8).
+5. One fork — recommendation first, alternative second, never a menu (§10).
+6. Five sentences — lists are content, framing is not (§10).
+7. Definitives — state one pick; cap choices at three numbered options. Owner instruction 2026-11-16.
+
+Reply shape: verdict line, numbered facts, one fork. No survey, no open question.
+
 - **Lead with the answer or verdict in one sentence.** Everything after it
   must survive being cut. One intention per reply; two intentions is two
   replies.

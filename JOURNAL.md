@@ -156,3 +156,14 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - §15 scoped "autocompact windows" to device-specific overrides so the universal
   policy has one home (§2) and per-device values stay in device docs.
 - Undo: revert this commit.
+
+## 2026-11-16 — Priority stack index in §10
+
+- Owner asked for a stacked order of importance in every reply and for
+  definitives with at most three countable options.
+- Added a 7-item index under §10 before the first bullet: publishing gate,
+  binary truth, smallest diff, evidence on disk, one fork, five sentences,
+  definitives. It points at existing sections (§12, §6, §2/§4, §8, §10) plus
+  the owner's 2026-11-16 option cap; no rule text was changed.
+- Reply shape named: verdict line, numbered facts, one fork.
+- Undo: revert this commit.
