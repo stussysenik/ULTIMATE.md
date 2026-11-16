@@ -94,3 +94,20 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - One consistency edit rode along: §11's "Views are mutable (README, progress)"
   now reads "(README, DOCS)" — naming `progress` there would contradict the
   displacement. Undo: revert this commit.
+
+## 2026-11-16 — Row: device paired but iOS platform component missing
+
+- The `Unable to find a destination matching …` signature recurred in earworm
+  with Mullvad **off** and the device `available (paired)`, so the standing VPN
+  row was the wrong turn. Discriminator: `xcrun devicectl list devices` says
+  `available (paired)` and the error adds `iOS 26.5 is not installed` on the
+  real device **and** the "Any iOS Device" placeholder.
+- Evidence: `xcrun devicectl device info details` shows the phone on iOS 18.6.2;
+  `xcodebuild -showsdks` has `iphoneos26.5`; `/Library/Developer/CoreDevice`
+  holds only `CandidateDDIs/iOS` (no installed platform profile). Cause is a
+  missing Xcode device-platform component, not the network route.
+- Fix recorded: Xcode → Settings → Components → install that iOS version (or
+  launch Xcode GUI once to finish first-run component install), quit/reopen,
+  rebuild. Pending owner verification — a GUI action this agent cannot run.
+- New row added to §16; existing VPN row left intact (it still holds when the
+  device is `unavailable`). Undo: revert this commit.
