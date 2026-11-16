@@ -405,6 +405,12 @@ exactly one rung, say so out loud.
   states each in one line with a one-line why — the owner vetoes instead of
   being asked. Only surface a question at genuine one-way doors, stripped
   down with a pick and a fork.
+- **Credit-spending cloud jobs are the one-way door.** Announce before
+  running `eas build`, `eas submit`, or any EAS workflow that queues a build
+  job — name the command and why, then wait. Read-only EAS queries and
+  `eas update` need no announcement: the first changes nothing, the second
+  spends no build credit. Local `expo run:ios|android` builds use the machine,
+  not the account. Owner instruction 2026-11-16.
 - **This file is a merge of four lineages plus two archived local files.**
   Any edit re-verifies the source tags: a section whose origin moved is
   re-tagged, never hand-patched to "feel right". Pre-merge roots snapshot
