@@ -394,6 +394,10 @@ exactly one rung, say so out loud.
   second file that states it; a doc that doesn't displace anything is drift.
 - **Diffing is for the log; reading is for the views**; one file per role
   until growth forces a folder.
+- **Respect the repo's folder structure.** Read the layout in README and the
+  rules file before writing: one file per role until growth forces a folder,
+  new facts go to the owning file, and a new top-level directory needs owner
+  yes. Project rules outrank this file (§12).
 
 ## 12. Governance — ← opencode-setup (Governance) · ← CLAUDE.md (Governance, Decision model) · ↔ this-merge (Lineage & archive policy)
 
