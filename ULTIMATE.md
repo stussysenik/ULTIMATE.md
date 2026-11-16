@@ -107,7 +107,9 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
 - **The session budget is a ceiling, not a target.** 200k hard, ~150k soft
   gut-check: stop opening new fronts, commit verified work, write the
   handoff. Over 200k means the task decomposes, never piles on. Watch it as
-  you work, not at the wall.
+  you work, not at the wall. Auto-compaction is enforced at 180k (20k buffer
+  before the hard ceiling) on every model, Hy4 Flash Free included; never run
+  with it disabled.
 - **Tiny closed loops.** Every unit of work is a full loop:
   intent → code → running evidence → verdict, in minutes. Shorten the loop
   until the verdict comes fast.
@@ -486,9 +488,10 @@ this file on seniks-MacBook-Air.
 - **Gemini**: loads `~/.gemini/GEMINI.md`. `DESIGN.md` contract incl. Token
   Studio, Figma Variables, Storybook sub-steps (§1); project `GEMINI.md` for
   project overrides.
-- **Devices are not rules.** tmux, autocompact windows, PATH quirks and
-  installed tool versions live in per-device docs (see opencode-setup
-  `devices/`), never in this file.
+- **Devices are not rules.** tmux, device-specific autocompact window overrides,
+  PATH quirks and installed tool versions live in per-device docs (see
+  opencode-setup `devices/`), never in this file. The universal compaction
+  policy itself lives in §2.
 
 ## Appendix A — plan diagrams (← CLAUDE.md, kept verbatim)
 

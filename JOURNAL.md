@@ -144,3 +144,15 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   replaced, not duplicated (one fact, one home). The five-sentence ceiling still
   counts sentences, not lines.
 - Undo: revert this commit.
+
+## 2026-11-16 — Rule: auto-compaction enforced on every model
+
+- Owner directive: enforce the auto-compaction rule for the Hy4 Flash Free model
+  too. §2 carried the 200k/150k budget but never named the compaction window or
+  any model, so the rule was only implied.
+- Added to §2: auto-compaction is enforced at 180k (20k buffer before the hard
+  ceiling) on every model, Hy4 Flash Free included; never disabled. The 180k
+  window matches `lean4-cli/PLAN.md` §6, which records it as the shared mandate.
+- §15 scoped "autocompact windows" to device-specific overrides so the universal
+  policy has one home (§2) and per-device values stay in device docs.
+- Undo: revert this commit.
