@@ -510,6 +510,31 @@ this file on seniks-MacBook-Air.
   opencode-setup `devices/`), never in this file. The universal compaction
   policy itself lives in §2.
 
+## 18. The external-repo gate — ← open-source repo (argent #2001 review, hubgan, 2026-11-17)
+
+An existing repo is a guest role inside a proven process, never a greenfield
+boot. Code generation is commoditized; what compounds is judgment distilled
+from that repo's own merged PRs and review threads. A contribution that costs
+the maintainer more than rejecting it is negative value, however clean the
+diff.
+
+- **Past is the spec.** Before any commit, PR, or reviewer reply in an
+  external repo, mine its ~30 most recently merged community PRs — hard
+  gates, title/body shape, reviewer reflexes, merge method, maintainer-only
+  labels. A missing or 14-day-stale record means mining is the first task.
+- **Refusal beats false green.** If the reporter's path can't be reproduced,
+  the body says "unverified" — a named gap beats a polished claim.
+- **Reviewer-think-first.** Spend the minutes as the maintainer who finds
+  what's wrong — wire honesty, hostile input shapes, the reporter's repro —
+  before the reviewer does it for you.
+- **Self-learning is a gate, not a daemon.** OBSERVE (mine) → ENCODE
+  (per-repo conventions doc + skill) → ENFORCE (this gate) → PRUNE (fix
+  stale facts in the same change). Nothing watches the repo on its own — the
+  contributor does, every time.
+- **Canonical home.** The per-repo evidence lives in `~/Desktop/open-source/`
+  (`docs/<repo>-conventions.md`, `docs/research/`); the `oss-repo-conventions`
+  skill indexes it and loads it hot — no copy of the facts belongs here.
+
 ## Appendix A — plan diagrams (← CLAUDE.md, kept verbatim)
 
 Every plan MUST include one mermaid diagram after the Context section.
@@ -616,6 +641,7 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 | ios-device | Simulator devices pile up to 8+ GB under `~/Library/Developer/CoreSimulator/Devices` | agents create throwaway sims and never delete them; freed blocks stay pinned by the non-purgeable `com.apple.os.update-…` snapshot until the next OS update/restart | keep **max 2 simulator devices**: `xcrun simctl list devices`, then `xcrun simctl delete <UDID>` for each extra one in the same task; verify the dir shrinks and expect reported free space to return only after the next OS update/restart |
 | auth-testing | Web build opens the demo library; Spotify sign-in never runs | `earworm://` custom-scheme redirect and `expo-secure-store` are native-only — no react-native-web equivalent — so web is demo-UI only | treat as a deliberate **native-only testing exception**, not a release defect: a release ships the native binary, so real users sign in through that scheme and keychain; validate auth and OTA on a native build only |
 | oss-target | a repo tops a merge-speed scan but its last merged PR is months old and its docs call it retired | the scan measures historical responsiveness, not current maintenance — onlook's 0.3h/91% came from PRs last merged 2026-07-22 | before committing to a target, check last merged PR, last push, docs status, and whether the candidate issue already has an open PR; see `open-source/docs/decisions/ADR-001.md` |
+| wire-contract | PR caps/gates on a declared wire field; all tests green, cross-machine path drops data | the declared size for a directory bundle is the folder's stat entry, not the archive body; test fixtures all used the benign value | read the producer of every wire field before constraining by it (`ArtifactStore.register()`: `size = stat(dir).size`); archives take hard ceilings, single files cap at declared size; grep the fixture space for single-valued dimensions; full repro loop + Docker wire check: `open-source/docs/research/2026-11-17-swe-learning-argent-2001.md` |
 
 Two rules that generalise beyond iOS: a generated native project can silently
 drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin
