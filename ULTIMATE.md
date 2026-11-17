@@ -531,9 +531,10 @@ diff.
   (per-repo conventions doc + skill) → ENFORCE (this gate) → PRUNE (fix
   stale facts in the same change). Nothing watches the repo on its own — the
   contributor does, every time.
-- **Canonical home.** The per-repo evidence lives in `~/Desktop/open-source/`
-  (`docs/<repo>-conventions.md`, `docs/research/`); the `oss-repo-conventions`
-  skill indexes it and loads it hot — no copy of the facts belongs here.
+- **Canonical home.** The universal playbook is `open-source/docs/oss-playbook.md`;
+  per-repo evidence lives in `docs/<repo>-conventions.md` and `docs/research/`;
+  the `oss-repo-conventions` skill indexes both and loads them hot — no copy
+  of the facts belongs here.
 
 ## Appendix A — plan diagrams (← CLAUDE.md, kept verbatim)
 
