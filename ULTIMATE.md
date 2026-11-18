@@ -59,6 +59,12 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   a placeholder.
 - **Visual verification is required for visual deliverables** — not opt-in.
   Everything else goes cheap-first (§6).
+- **Visual proof ships with the PR.** For any visual change, the PR body carries
+  before/after screenshots or a recording captured from the real surface, with
+  the same view and interaction on both sides. A green DOM test is not proof of
+  paint. Keep capture assets on a separate fork branch so the PR diff stays the
+  fix. Use the target repo's PR template; screenshots go in its
+  `Screenshots / recordings` section.
 - **The design does the talking.** Judge against production tools (Figma,
   Linear, Xcode, Resolve), not against demos or templates.
 - **Neutral UI voice.** A chrome string is a noun, a value, or a ≤2-word
@@ -607,6 +613,7 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 | ios-device | Simulator devices pile up to 8+ GB under `~/Library/Developer/CoreSimulator/Devices` | agents create throwaway sims and never delete them; freed blocks stay pinned by the non-purgeable `com.apple.os.update-…` snapshot until the next OS update/restart | keep **max 2 simulator devices**: `xcrun simctl list devices`, then `xcrun simctl delete <UDID>` for each extra one in the same task; verify the dir shrinks and expect reported free space to return only after the next OS update/restart |
 | auth-testing | Web build opens the demo library; Spotify sign-in never runs | `earworm://` custom-scheme redirect and `expo-secure-store` are native-only — no react-native-web equivalent — so web is demo-UI only | treat as a deliberate **native-only testing exception**, not a release defect: a release ships the native binary, so real users sign in through that scheme and keychain; validate auth and OTA on a native build only |
 | oss-target | a repo tops a merge-speed scan but its last merged PR is months old and its docs call it retired | the scan measures historical responsiveness, not current maintenance — onlook's 0.3h/91% came from PRs last merged 2026-07-22 | before committing to a target, check last merged PR, last push, docs status, and whether the candidate issue already has an open PR; see `open-source/docs/decisions/ADR-001.md` |
+| visual-compositor | a visual bug passes DOM assertions, `isVisible()` and a CDP screenshot, yet the user cannot see the element | compositor paint order, not DOM order — containment or a promoted layer paints over a portaled dialog; DOM tests and page screenshots cannot see it | capture the real screen (headed browser + `x11grab`) before and after a pointer move; A/B candidate CSS, ship before/after shots in the PR, and add a deterministic structural regression test; see `open-source/issues/opencode/opencode-63541.md` |
 
 Two rules that generalise beyond iOS: a generated native project can silently
 drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin

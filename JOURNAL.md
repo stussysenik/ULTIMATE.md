@@ -167,4 +167,18 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   note: include before/after screenshots in PRs whenever possible.
 - Recorded as an owner correction in `open-source/tasks/lessons.md`. Applies to
   future PRs; #59906 shipped before this rule.
+## 2026-11-18 — Rule: visual proof ships with the PR
+
+- Owner directive after opencode #63541: PRs must use the target repo's template
+  and carry before/after screenshots when the change is visual. §1 already
+  required visual verification; it did not require the proof to ship in the PR
+  body or say where the captured assets live.
+- Added to §1: before/after screenshots or a recording from the real surface,
+  same view and interaction on both sides; a green DOM test is not proof of
+  paint; capture assets on a separate fork branch so the PR diff stays the fix;
+  screenshots go in the target repo's `Screenshots / recordings` section.
+- Added §16 row `visual-compositor`: DOM assertions, `isVisible()` and CDP
+  screenshots cannot see a compositor paint fault. Pointer-move A/B on the real
+  screen, candidate CSS A/B, before/after shots, and one deterministic
+  structural regression test. Evidence: `open-source/issues/opencode/opencode-63541.md`.
 - Undo: revert this commit.
