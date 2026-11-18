@@ -182,3 +182,15 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   screen, candidate CSS A/B, before/after shots, and one deterministic
   structural regression test. Evidence: `open-source/issues/opencode/opencode-63541.md`.
 - Undo: revert this commit.
+
+## 2026-11-18 — Rule: review feedback reshapes the proof, not the fix
+
+- Owner asked to learn from the opencodejr review on #64650 and drive the PR home.
+- Corrected §16 `visual-compositor`: candidate CSS must be A/B tested on the real
+  base file, not injected after load (post-load injection did not reproduce),
+  and no computed-CSS assertion may be added — it cannot fail on a paint bug.
+- Added §16 `visual-review`: when a reviewer names the reporter's full scenario,
+  re-run it with that surface open and say which other panels needed no change.
+- Extended §1: re-run the reporter's full scenario and any reviewer-named case
+  before shipping. Evidence: `open-source/issues/opencode/opencode-63541.md`.
+- Undo: revert this commit.
