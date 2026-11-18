@@ -203,3 +203,12 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Added §16 `github-api` row: re-read `gh pr view --json body` after any edit,
   and use REST `gh api -X PATCH .../pulls/{n} -F body=@file`.
 - Undo: revert this commit.
+
+## 2026-11-18 — Rule: push finished work, then read it back
+
+- Owner made it a standing rule: push finished work to `open-source:main` and
+  this repo's `main` so no work is stranded across devices. Added to §8.
+- A force push in a shared repo briefly displaced a concurrent commit; it was
+  recovered and replayed before the final push. `git ls-remote` is the only
+  accepted proof of the new tip.
+- Undo: revert this commit.

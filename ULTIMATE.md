@@ -311,6 +311,12 @@ exactly one rung, say so out loud.
 - **Commits are three words** — `type(scope): three lowercase words`, no
   body, naming what is now true. If three words cannot describe it, it is
   two commits. Trailers allowed. Never rewrite a SHA cited in a ledger.
+- **Push finished work, then read it back.** At the end of a task, push the
+  committed change to the remote default branch. A local-only commit is not
+  saved for a shared repo. Silence is not proof: verify the new tip with
+  `git ls-remote origin refs/heads/main` or a remote read of the edited
+  object before the verdict. This applies to remote edits too — `gh pr edit`
+  once failed behind a deprecation warning and left a stale PR body.
 
 ## 9. Search & research restraint — ← opencode-setup (Search restraint) · ↔ dotclaude (File Search) · ← CLAUDE.md (Effort budget)
 
