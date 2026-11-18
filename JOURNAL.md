@@ -156,3 +156,15 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - §15 scoped "autocompact windows" to device-specific overrides so the universal
   policy has one home (§2) and per-device values stay in device docs.
 - Undo: revert this commit.
+
+## 2026-11-18 — §6: PRs follow the target repo
+
+- Owner directive: going forward, always use the target repo's PR template,
+  feature branches, and similar conventions.
+- Added to §6: fill the repo's own PR template, open from a feature/topic branch
+  off its stated base, and match its title and label conventions. No
+  house-format substitute. Also carries the owner's `open-source/REMEMBER.md`
+  note: include before/after screenshots in PRs whenever possible.
+- Recorded as an owner correction in `open-source/tasks/lessons.md`. Applies to
+  future PRs; #59906 shipped before this rule.
+- Undo: revert this commit.

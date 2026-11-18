@@ -212,6 +212,14 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   and answers it anyway. "Would a staff engineer approve this?"
 - **Differentiate before merging:** diff the behavior against main, then
   claim done.
+- **PRs follow the target repo, not the house.** Fill its own
+  `PULL_REQUEST_TEMPLATE.md` (or `.github/pull_request_template.md`) as the body;
+  never substitute a house-format checklist. Work from a feature/topic branch —
+  never commit straight to the base — and target the base branch its
+  `CONTRIBUTING.md`, template, and recent merged PRs name. Match its title and
+  label conventions the same way, read before opening. One concern per PR, in
+  the repo's words. Include before/after screenshots in the PR when the change
+  is visual, and whenever else they are possible.
 
 ## 7. Skills & the process gate — ← opencode-setup (Skill gate, deweighting) · ← CLAUDE.md (Skills registry, orchestration) · ↔ dotclaude (Workflow preferences)
 
