@@ -194,3 +194,12 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Extended §1: re-run the reporter's full scenario and any reviewer-named case
   before shipping. Evidence: `open-source/issues/opencode/opencode-63541.md`.
 - Undo: revert this commit.
+
+## 2026-11-18 — Rule: verify a published body after editing it
+
+- Owner asked whether the review round was clean. `gh pr edit` had failed with
+  only a Projects classic GraphQL deprecation warning, leaving stale claims in
+  the PR body; REST PATCH fixed it and the body was re-read.
+- Added §16 `github-api` row: re-read `gh pr view --json body` after any edit,
+  and use REST `gh api -X PATCH .../pulls/{n} -F body=@file`.
+- Undo: revert this commit.
