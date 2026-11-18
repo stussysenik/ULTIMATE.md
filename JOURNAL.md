@@ -166,4 +166,58 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   definitives. It points at existing sections (§12, §6, §2/§4, §8, §10) plus
   the owner's 2026-11-16 option cap; no rule text was changed.
 - Reply shape named: verdict line, numbered facts, one fork.
+## 2026-11-18 — §6: PRs follow the target repo
+
+- Owner directive: going forward, always use the target repo's PR template,
+  feature branches, and similar conventions.
+- Added to §6: fill the repo's own PR template, open from a feature/topic branch
+  off its stated base, and match its title and label conventions. No
+  house-format substitute. Also carries the owner's `open-source/REMEMBER.md`
+  note: include before/after screenshots in PRs whenever possible.
+- Recorded as an owner correction in `open-source/tasks/lessons.md`. Applies to
+  future PRs; #59906 shipped before this rule.
+## 2026-11-18 — Rule: visual proof ships with the PR
+
+- Owner directive after opencode #63541: PRs must use the target repo's template
+  and carry before/after screenshots when the change is visual. §1 already
+  required visual verification; it did not require the proof to ship in the PR
+  body or say where the captured assets live.
+- Added to §1: before/after screenshots or a recording from the real surface,
+  same view and interaction on both sides; a green DOM test is not proof of
+  paint; capture assets on a separate fork branch so the PR diff stays the fix;
+  screenshots go in the target repo's `Screenshots / recordings` section.
+- Added §16 row `visual-compositor`: DOM assertions, `isVisible()` and CDP
+  screenshots cannot see a compositor paint fault. Pointer-move A/B on the real
+  screen, candidate CSS A/B, before/after shots, and one deterministic
+  structural regression test. Evidence: `open-source/issues/opencode/opencode-63541.md`.
+- Undo: revert this commit.
+
+## 2026-11-18 — Rule: review feedback reshapes the proof, not the fix
+
+- Owner asked to learn from the opencodejr review on #64650 and drive the PR home.
+- Corrected §16 `visual-compositor`: candidate CSS must be A/B tested on the real
+  base file, not injected after load (post-load injection did not reproduce),
+  and no computed-CSS assertion may be added — it cannot fail on a paint bug.
+- Added §16 `visual-review`: when a reviewer names the reporter's full scenario,
+  re-run it with that surface open and say which other panels needed no change.
+- Extended §1: re-run the reporter's full scenario and any reviewer-named case
+  before shipping. Evidence: `open-source/issues/opencode/opencode-63541.md`.
+- Undo: revert this commit.
+
+## 2026-11-18 — Rule: verify a published body after editing it
+
+- Owner asked whether the review round was clean. `gh pr edit` had failed with
+  only a Projects classic GraphQL deprecation warning, leaving stale claims in
+  the PR body; REST PATCH fixed it and the body was re-read.
+- Added §16 `github-api` row: re-read `gh pr view --json body` after any edit,
+  and use REST `gh api -X PATCH .../pulls/{n} -F body=@file`.
+- Undo: revert this commit.
+
+## 2026-11-18 — Rule: push finished work, then read it back
+
+- Owner made it a standing rule: push finished work to `open-source:main` and
+  this repo's `main` so no work is stranded across devices. Added to §8.
+- A force push in a shared repo briefly displaced a concurrent commit; it was
+  recovered and replayed before the final push. `git ls-remote` is the only
+  accepted proof of the new tip.
 - Undo: revert this commit.

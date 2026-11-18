@@ -59,6 +59,13 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   a placeholder.
 - **Visual verification is required for visual deliverables** — not opt-in.
   Everything else goes cheap-first (§6).
+- **Visual proof ships with the PR.** For any visual change, the PR body carries
+  before/after screenshots or a recording captured from the real surface, with
+  the same view and interaction on both sides. A green DOM test is not proof of
+  paint. Keep capture assets on a separate fork branch so the PR diff stays the
+  fix. Use the target repo's PR template; screenshots go in its
+  `Screenshots / recordings` section. Re-run the reporter's full scenario and
+  any reviewer-named case before shipping.
 - **The design does the talking.** Judge against production tools (Figma,
   Linear, Xcode, Resolve), not against demos or templates.
 - **Neutral UI voice.** A chrome string is a noun, a value, or a ≤2-word
@@ -212,6 +219,14 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   and answers it anyway. "Would a staff engineer approve this?"
 - **Differentiate before merging:** diff the behavior against main, then
   claim done.
+- **PRs follow the target repo, not the house.** Fill its own
+  `PULL_REQUEST_TEMPLATE.md` (or `.github/pull_request_template.md`) as the body;
+  never substitute a house-format checklist. Work from a feature/topic branch —
+  never commit straight to the base — and target the base branch its
+  `CONTRIBUTING.md`, template, and recent merged PRs name. Match its title and
+  label conventions the same way, read before opening. One concern per PR, in
+  the repo's words. Include before/after screenshots in the PR when the change
+  is visual, and whenever else they are possible.
 
 ## 7. Skills & the process gate — ← opencode-setup (Skill gate, deweighting) · ← CLAUDE.md (Skills registry, orchestration) · ↔ dotclaude (Workflow preferences)
 
@@ -296,6 +311,12 @@ exactly one rung, say so out loud.
 - **Commits are three words** — `type(scope): three lowercase words`, no
   body, naming what is now true. If three words cannot describe it, it is
   two commits. Trailers allowed. Never rewrite a SHA cited in a ledger.
+- **Push finished work, then read it back.** At the end of a task, push the
+  committed change to the remote default branch. A local-only commit is not
+  saved for a shared repo. Silence is not proof: verify the new tip with
+  `git ls-remote origin refs/heads/main` or a remote read of the edited
+  object before the verdict. This applies to remote edits too — `gh pr edit`
+  once failed behind a deprecation warning and left a stale PR body.
 
 ## 9. Search & research restraint — ← opencode-setup (Search restraint) · ↔ dotclaude (File Search) · ← CLAUDE.md (Effort budget)
 
@@ -649,6 +670,9 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 | diagnostics | error message prints the same rendering on both sides (`'arrayOf(struct:<unnamed>, 4)'` where `'arrayOf(struct:<unnamed>, 4)'` is expected) | `toString()` falls back to a placeholder when a type has no name, so two distinct types render identically and the message reads as a false positive | any message naming two types must render structurally when identity is unavailable — recurse over `propTypes` for unnamed structs and pin it with an inline snapshot that fails when both sides match; TypeGPU `describeType`, `37768ed` |
 | fork-ci | `gh pr checks` looks clean on a fork PR, but every real workflow is `completed/action_required` and has never executed | GitHub blocks `pull_request` workflows from outside collaborators until a maintainer approves them; the only "pass" is the bot review app | read `gh run list --branch <b>` before claiming CI: `action_required` means **not run**, not green. A fork PR's merge path is approve-workflows → run → human review; check the merged sibling PR for the expected sequence (`gh run list` on its head branch) |
 | shared-repo | a one-track commit lands other agents' entries from the same append-only file | `git add JOURNAL.md` after appending stages **every** unstaged line in that file, including concurrent agents' work | check `git status` before editing any shared append-only file; if it is already dirty, stage only your own lines (`git add -p`) and verify with `git show HEAD -- <file>`; a clean `git status` afterwards is the proof, not the intent |
+| visual-compositor | a visual bug passes DOM assertions, `isVisible()` and a CDP screenshot, yet the user cannot see the element | compositor paint order, not DOM order — containment or a promoted layer paints over a portaled dialog; DOM tests and page screenshots cannot see it | capture the real screen (headed browser + `x11grab`) before and after a pointer move; A/B candidate CSS on the real base file, not CSS injected after load; ship before/after shots; never add a computed-CSS assertion, it cannot fail on the bug and breaks on unrelated edits; see `open-source/issues/opencode/opencode-63541.md` |
+| visual-review | a reviewer asks for the reporter's full scenario after a reduced repro already passes | a side panel or changed layout changes compositing and can mask the fault | re-run with the named surface open, capture before/after from the real screen, and state explicitly which other panels needed no change; opencode #64650 |
+| github-api | `gh pr edit` prints only a Projects classic GraphQL deprecation warning and leaves the PR body unchanged | the deprecated `projectCards` field breaks the edit path silently | re-read with `gh pr view --json body` after any edit; use REST `gh api -X PATCH repos/{owner}/{repo}/pulls/{n} -F body=@file` |
 
 Two rules that generalise beyond iOS: a generated native project can silently
 drop a setting you never see (`ios.appleTeamId` vanished mid-session), so pin
