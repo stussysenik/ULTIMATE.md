@@ -706,6 +706,26 @@ every other edit to this file still follows §12. This section carves only the
 index out of §11's append-only rule. An unproven row is a rumour — each cites
 the command or document that demonstrates it.
 
+## 19. Performance & code-quality method — ↔ this-experience (anthropic kernel, 2026-11-19)
+
+- **Read the machine first.** List hardware limits (`SLOT_LIMITS`, ISA ops,
+  ports) and derive the theoretical floor before writing code. A target below
+  the floor is unreachable — stop searching instead of blaming imagination.
+- **Match the algorithm to the machine.** The dominant win is structural
+  (vectorize to the slot width, pipeline independent chains), not micro-tuning.
+  Without a vector permute, scattered per-lane loads are a hard bandwidth floor.
+- **Measure the bottleneck, then optimize exactly it.** Classify stalls with a
+  monkeypatch + `Counter` (this work: load 1342 vs valu 368 flushes); effort on
+  any other constraint is wasted.
+- **Steady pipeline beats burst.** Throughput of independent chains =
+  chain_length / start_interval; dummy ops leave iterations invariant. All-at-
+  once gathers serialize the load engine.
+- **Verified increments + exact reverts.** One change, one oracle, one known-
+  good checkpoint; diff every experiment against it and revert in the same task.
+- **Persist learning on disk.** Append-only LEARNING.md and §16 rows so the next
+  session re-reads instead of re-deriving; each commit pairs code with its
+  journal and board entry in the same change.
+
 ---
 *This mandate is foundational. User instruction overrides it at every level;
 project rules outrank it next; it outranks harness defaults. We are
