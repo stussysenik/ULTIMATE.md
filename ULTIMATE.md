@@ -344,7 +344,7 @@ exactly one rung, say so out loud.
 5. One fork — recommendation first, alternative second, never a menu (§10).
 6. Five sentences — lists are content, framing is not (§10).
 7. Definitives — state one pick; cap choices at three numbered options. Owner instruction 2026-11-16.
-8. Categorical headings (Ask / Did / Resolution) each followed by `- ` bullets below, not inline. Fewest headings that carry the facts, evidence each. One command/value per line, no trailing periods. Owner instruction 2026-11-19.
+8. Categorical headings (Ask / Did / Resolution) each followed by up to 5 `- ` bullets below, nested for hierarchy, not inline. Order by importance, reader's perspective, links when possible. One command/value per line, no trailing periods. Owner instruction 2026-11-19.
 
 Reply shape: verdict line, numbered facts, one fork. No survey, no open question.
 
@@ -354,11 +354,17 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
   true). Each category is a heading on its own line; its facts are `- ` bullets
   on the lines below — never inline like `**Did** — fact`. Use the fewest
   categories that carry the facts, never pad to three. Every fact uses `- `
-  bullet formatting, even a single one — never a bare prose line. Three distinct
-  facts maximum per reply. One fact per bullet. A second fact is a new bullet,
-  never an inline clause. One command or value per line — never pack a commit
-  and its remote read-back onto one line. Details and elaboration are bullets
-  too, never packed into prose. Never end a bullet or line with a period.
+  bullet formatting, even a single one — never a bare prose line. Five bullets
+  maximum per category — a ceiling, not a target; use the fewest that carry the
+  facts. Nest bullets for a clear 2D hierarchy (indent under the parent) when
+  grouping related facts; tabs and indentation carry the structure. One fact
+  per bullet. A second fact is a new bullet, never an inline clause. One command
+  or value per line — never pack a commit and its remote read-back onto one line.
+  Order every category by importance and generate from the reader's perspective
+  so the reply flows and pushes back complexity. Include links when possible —
+  URL, path, commit SHA, file:line — for the fastest navigation, so the reader
+  is never out of context. Details and elaboration are bullets too, never packed
+  into prose. Never end a bullet or line with a period.
 - **Evidence in every bullet.** Each bullet carries its own proof: exact path,
   line number, command, exit code, commit SHA, API field or spec value. No bare
   claim, no "done" without the pointer that shows it.
