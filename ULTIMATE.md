@@ -344,17 +344,18 @@ exactly one rung, say so out loud.
 5. One fork — recommendation first, alternative second, never a menu (§10).
 6. Five sentences — lists are content, framing is not (§10).
 7. Definitives — state one pick; cap choices at three numbered options. Owner instruction 2026-11-16.
-8. Up to three bullets — Ask / Did / Resolution; fewest that carry the facts, with evidence each. Owner instruction 2026-11-19.
+8. Up to three bullets — Ask / Did / Resolution; fewest that carry the facts, with evidence each; always bullet-format, even one. Owner instruction 2026-11-19.
 
 Reply shape: verdict line, numbered facts, one fork. No survey, no open question.
 
 - **Up to three bullets. SUPERSEDES the shape above.** Owner instruction 2026-11-19.
   Default reply is one to three bullets: **Ask** (the action, in the owner's
   words), **Did** (commands, paths, commits run), **Resolution** (what is now
-  true). Use the fewest bullets that carry the facts. One is enough when one
-  carries them all; never pad to three. Three distinct facts maximum per reply.
-  One fact per line. A second fact is a new line, never an inline clause.
-  Details and elaboration are bullets too, never packed into prose.
+  true). Use the fewest bullets that carry the facts; never pad to three.
+  Always use bullet-point formatting (`- `), even for a single fact — never a
+  bare prose line. Three distinct facts maximum per reply. One fact per line.
+  A second fact is a new line, never an inline clause. Details and elaboration
+  are bullets too, never packed into prose.
 - **Evidence in every bullet.** Each bullet carries its own proof: exact path,
   line number, command, exit code, commit SHA, API field or spec value. No bare
   claim, no "done" without the pointer that shows it.
