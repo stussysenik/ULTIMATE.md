@@ -2,6 +2,26 @@
 
 Append-only. Why the mandate reads as it does; entries are never rewritten.
 
+## 2026-11-19 — MCP failures split into three distinct root causes
+
+- Owner reported all OpenCode MCPs broken. `opencode mcp list` showed five
+  failures, but they were not one bug: two dead local servers, two stale remote
+  connections, one missing OAuth login.
+- `sequential-thinking`/`grill-me` died with pnpm exit 127. PATH's `node` is a
+  pnpm shim whose managed binary was gone; prepending `/opt/homebrew/bin` made
+  both servers start. Repaired with `pnpm env use --global 26.13.1`; `node
+  --version` now prints v26.13.1.
+- `context7`/`turso` showed `ECONNREFUSED`/`ENOTFOUND` in the log, but system
+  node `fetch` returned 200/401 and `curl` reached both. The errors were also
+  hitting the Modal provider — a network-down window cached in the long-lived
+  `opencode serve --service`. `opencode reload` reconnected all three without
+  restarting the shared service (other sessions stayed up).
+- `turso`/`supabase` then resolved to `needs authentication`; no credentials in
+  `auth.json`. Non-interactive `opencode mcp auth` opens a browser but fails
+  `OAuth attempt not found` — owner-only, left for the owner to complete.
+- Added §16 rows `mcp-node`, `mcp-stale`, `mcp-auth` so the next session executes
+  this triage instead of re-deriving it. Undo: revert this commit.
+
 ## 2026-11-15 — Failure index seeded from the earworm device build
 
 - Added §16 as a four-column triage index (`domain | signature | cause | fix`)
