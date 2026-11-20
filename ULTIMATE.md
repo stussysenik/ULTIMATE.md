@@ -92,6 +92,12 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   `design.md` when a design answer is recorded). Production code moves only
   after the owner's yes against the screenshot. Mocks are never imported,
   formatter-ignored; undo = delete the folder.
+- **Target-first wireframing** — ← owner instruction 2026-11-20. Choose the
+  target before any wireframe: web app or mobile app. The target decides
+  breakpoints, controls and gestures. Wireframes are interactive breakdowns —
+  clickable zones on the live surface that name each region's role, contents
+  and invariant, not static boxes. Light theme is the base; dark is a variant
+  proved against it.
 - **Architecture changes show structure first** — a module/data-flow diagram
   before the yes.
 

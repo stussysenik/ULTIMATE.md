@@ -241,3 +241,14 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   recovered and replayed before the final push. `git ls-remote` is the only
   accepted proof of the new tip.
 - Undo: revert this commit.
+
+## 2026-11-20 — Rule: target-first wireframing, interactive breakdown, light base
+
+- Owner asked that every visual workflow choose web app or mobile app before
+  wireframes, use interactive breakdowns, and work light-theme first.
+- Added a §1 design-contract bullet: target decides breakpoints, controls and
+  gestures; wireframes are clickable zones on the live surface that name role,
+  contents and invariant; light is the base, dark a proved variant.
+- Applied in `media-bias`: PARALLAX mock targets the web app, renders light by
+  default, and exposes a seven-zone wireframe breakdown on `W`.
+- Undo: revert this commit; the rule is one bullet in §1.
