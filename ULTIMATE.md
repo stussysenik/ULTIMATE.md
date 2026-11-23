@@ -818,6 +818,22 @@ identifier before citing it.
 - **Name the adaptation.** Every delta states the architecture fact that caused it
   and the rule it bends; an unexplained exception is drift (§11, one fact one home).
 
+## 22. Surface commands — ↔ owner instruction (2026-11-24)
+
+- **One word per surface, one word for all.** Root manifest owns the command set;
+  fan-out uses the runner already in the repo, never a new dependency.
+- **`dev` starts every local surface.** Long-running tasks stay persistent and
+  concurrent; one command brings up the whole local product.
+- **`dev:<surface>` starts exactly one.** Colon takes a surface noun — `dev:web`,
+  `dev:ios`. Pin the test port in `dev:web` when tests expect one.
+- **`device:release` is a local release build.** Simulator or emulator, no cloud
+  build credit without owner yes (§12); device signing stays owner-side.
+- **Ctrl+C releases the port.** Dev commands own their whole process tree: forward
+  SIGINT to descendants and let terminal close tear them down. Prove it with
+  `lsof -ti tcp:<port>` — no output means the listener is gone.
+- **Commands are a contract.** Register in the root manifest, smoke test the
+  served surface, and keep README's run table in sync in the same change (§8, §11).
+
 ---
 *This mandate is foundational. User instruction overrides it at every level;
 project rules outrank it next; it outranks harness defaults. We are

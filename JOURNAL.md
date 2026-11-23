@@ -271,3 +271,19 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   (§6), and name every exception.
 - Provenance tags on both headings keep `grep -E '^## .* [←↔] '` resolving.
 - Undo: revert this commit; the change is two sections plus this entry.
+
+## 2026-11-24 — Section 22: surface commands
+
+- Ask: make one-word run commands the house default across projects, and make
+  Ctrl+C or terminal close release the port instead of leaving a listener behind.
+- Did: added §22 with `dev` for all local surfaces, `dev:<surface>` for one,
+  `device:release` for a local simulator/emulator Release build, SIGINT
+  teardown of the whole process tree proved with `lsof -ti tcp:<port>`, and the
+  run-table sync contract (§8, §11). Cloud build credit and device signing stay
+  owner-gated (§12).
+- Verify: §0 rewiring checked before edit — all three load paths are symlinks
+  to this file and byte-identical; `grep -E '^## .* [←↔] ' ULTIMATE.md` resolves
+  the new tag; smoke test in clean-writer `pnpm dev:web` returned `web_http=200`
+  with Vite ready in 339 ms and `lsof -ti tcp:3002` empty after teardown.
+- Verdict: §22 applied under explicit owner yes; provenance intact. Pushed to
+  remote default branch after commit, with `git ls-remote` read-back.
