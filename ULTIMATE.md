@@ -461,10 +461,13 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
   second file that states it; a doc that doesn't displace anything is drift.
 - **Diffing is for the log; reading is for the views**; one file per role
   until growth forces a folder.
-- **Respect the repo's folder structure.** Read the layout in README and the
-  rules file before writing: one file per role until growth forces a folder,
-  new facts go to the owning file, and a new top-level directory needs owner
-  yes. Project rules outrank this file (§12).
+- **Structure gate at startup, in every repo.** At session start, read the tree,
+  README and rules file; before the first file is created or moved, show the
+  owner the observed layout and one proposed ideal structure and wait for the
+  yes. Record the agreement as a delta in the repo's rules file (§21) and
+  enforce only that record. New files go to their owning folder; the root
+  keeps only declared top-level files. New top-level folders and role changes
+  need a fresh yes, and growth that forces a folder re-opens the question.
 
 ## 12. Governance — ← opencode-setup (Governance) · ← CLAUDE.md (Governance, Decision model) · ↔ this-merge (Lineage & archive policy)
 

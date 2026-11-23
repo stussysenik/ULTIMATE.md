@@ -287,3 +287,18 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   with Vite ready in 339 ms and `lsof -ti tcp:3002` empty after teardown.
 - Verdict: §22 applied under explicit owner yes; provenance intact. Pushed to
   remote default branch after commit, with `git ls-remote` read-back.
+
+## 2026-11-24 — structure startup gate
+
+- Ask: make folder structure a startup consultation with the owner, then
+  enforcement of the recorded agreement, in every repo.
+- Did: replaced the `Respect the repo's folder structure` bullet at
+  `ULTIMATE.md:464-467` with the approved `Structure gate at startup` rule —
+  observe the tree, propose one ideal layout, wait for the yes, record it as a
+  rules-file delta, then enforce only that record.
+- Verify: `grep -E '^## .* [←↔] ' ULTIMATE.md` resolves 23 provenance tags;
+  `readlink` plus `cmp -s` confirm all three load paths are symlinks to this
+  file and byte-identical (`~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md`,
+  `~/.claude/CLAUDE.md`).
+- Verdict: exact quoted diff applied under explicit owner yes. No repo layout
+  changed and no mass fan-out — each repo is consulted before its delta lands.
