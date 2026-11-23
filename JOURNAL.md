@@ -252,3 +252,22 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Applied in `media-bias`: PARALLAX mock targets the web app, renders light by
   default, and exposes a seven-zone wireframe breakdown on `W`.
 - Undo: revert this commit; the rule is one bullet in §1.
+
+## 2026-11-23 — Sections 20–21: reasoning architecture and adaptive learning
+
+- Owner asked to study DeepSeek-V4-Flash code quality and add a self-learning
+  rule that adapts house rules to a repo's architecture and mannerism.
+- Research ran against primary sources (HF model card, thinking-mode guide,
+  arXiv 2606.19348); full note at
+  `clean-writer/docs/research/2026-11-23-deepseek-v4-flash.md`. Headline: the
+  phrase is informal, the artifact is real, and "thinking traces" has no
+  official use — closest verified terms are `reasoning_content` / `<think>`.
+- §20 encodes the transferable bar: high code quality ships as runnable code
+  plus docs and named hazards; structure over size; reasoning as a preserved
+  first-class trace; effort budgeted to stakes; specialize then consolidate;
+  every number sourced (§17).
+- §21 makes adaptation explicit: observe the repo, record deltas in its project
+  rules file (§12), learn from merged PRs (§18), adapt the surface not the bar
+  (§6), and name every exception.
+- Provenance tags on both headings keep `grep -E '^## .* [←↔] '` resolving.
+- Undo: revert this commit; the change is two sections plus this entry.

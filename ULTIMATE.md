@@ -762,6 +762,62 @@ the command or document that demonstrates it.
   session re-reads instead of re-deriving; each commit pairs code with its
   journal and board entry in the same change.
 
+## 20. Reasoning architecture & the code-quality bar — ← this-research (DeepSeek-V4-Flash, 2026-11-23)
+
+Evidence: primary sources only — HF model card, thinking-mode guide, arXiv
+2606.19348; full record at `clean-writer/docs/research/2026-11-23-deepseek-v4-flash.md`.
+"DeepSeek V4 Flash" is informal; the artifact is `DeepSeek-V4-Flash` (284B/13B
+MoE, 1M context, MIT), succeeded by `DeepSeek-V4.1-Flash`. Pin the exact
+identifier before citing it.
+
+- **High code quality is a shipped artifact, not a claim.** MIT weights ship
+  with runnable inference (conversion + batched/interactive/multi-node via
+  `torchrun`, fp8 option) and a Rust+Python toolkit with published crates,
+  wheels, demos, example servers, and named hazards (install a `DestinationFilter`
+  for untrusted URLs). Code + docs + hazards beats a weights-only drop.
+- **Layer the structure.** Sparse MoE (256 routed + 1 shared expert, 6 active
+  per token), hybrid CSA + HCA attention, manifold-constrained hyper-connections,
+  Muon optimizer: many specialists, few active, strong signal propagation.
+  Structure carries capability.
+- **Reasoning is a first-class trace, not prose.** Thinking mode emits
+  chain-of-thought in `reasoning_content` / `<think>` blocks before the answer.
+  "Thinking traces" is not an official DeepSeek term; use it only as a generic
+  description of the emitted trace.
+- **Budget thinking to the stakes.** Effort is controllable (non-think / high /
+  max; integer 1–100 on V4.1), high by default. Fast path for routine work,
+  max for boundary problems.
+- **Never drop the trace across tool loops.** With tools present, every prior
+  turn's `reasoning_content` must be passed back or the API returns 400.
+  Preserve reasoning state through the whole loop; a lost trace is a broken
+  contract.
+- **Specialize, then consolidate.** Post-training runs SFT → RL (GRPO) →
+  on-policy distillation: cultivate domain experts independently, then fold
+  them into one model. Build depth in isolation, integrate once.
+- **Source every number.** 32T tokens, 27% FLOPs / 10% KV cache vs V3.2 — each
+  traced to the card or report. An unsourced figure is a rumour (§17); do not
+  conflate V4-Flash layer counts with the V4.1 encoder/decoder wording.
+
+## 21. Architecture-adaptive self-learning — ← owner instruction (2026-11-23)
+
+- **The mandate is generic; the repo is specific.** Observe the architecture —
+  folder layout, naming, tooling, merge history, review reflexes — before
+  applying a house rule literally. A rule that fights the repo's grain is wrong
+  for that repo.
+- **Deltas live in the project rules file.** Record the repo's mannerisms as
+  deltas in its `AGENTS.md` / `CLAUDE.md`, the project-outranks-global layer of
+  §12. Never silently rewrite `ULTIMATE.md` to fit one repo.
+- **Learn from merged PRs, not intention.** Mine ~30 recent merged PRs and review
+  threads (§18) for the real conventions: title/body shape, reviewer reflexes,
+  merge method, labels. The repo's past is its spec.
+- **Encode once, enforce thereafter.** One per-repo conventions doc + skill index,
+  updated in the same change when the mannerism shifts (§8 update-in-place).
+  Prune stale facts in that same change (§17).
+- **Adapt the surface, not the bar.** Architecture changes which tool, path,
+  command, or breakpoint a rule names — never whether verification, binary truth,
+  or the delivery gate apply (§6). The bar is invariant; its expression is local.
+- **Name the adaptation.** Every delta states the architecture fact that caused it
+  and the rule it bends; an unexplained exception is drift (§11, one fact one home).
+
 ---
 *This mandate is foundational. User instruction overrides it at every level;
 project rules outrank it next; it outranks harness defaults. We are
