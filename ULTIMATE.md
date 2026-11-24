@@ -553,11 +553,12 @@ this file on seniks-MacBook-Air.
 - **OpenCode**: loads `~/.config/opencode/AGENTS.md`. Skill roots
   `~/.agents/skills` and `~/.gemini/skills`; project `.opencode/skills/`
   forks stack knowledge per repo, never copies the global catalog in.
-  Connected MCPs here: `fff`, `argent`, `context7`, `chrome-devtools`,
-  `expo-local`, `maestro`. The hosted `expo` server needs `npx expo login`
-  plus `opencode mcp auth expo` before it counts; `rea` and
-  `sequential_thinking` time out — treat them as unavailable, don't cite
-  them. Expo/E2E: `Maestro` per §7.
+  Connected MCPs here: `fff`, `ast_grep`, `context7`, `sequential_thinking`,
+  `chrome-devtools`, `argent`, `expo`, `rea`, plus project-scope `dart`.
+  `ast_grep` and `context7` are pinned to `npx` versions in
+  `~/.config/opencode/opencode.json`; `expo-local` and `maestro` are not
+  configured on this machine. Expo/E2E via `Maestro` per §7 needs
+  config before use.
 - **Gemini**: loads `~/.gemini/GEMINI.md`. `DESIGN.md` contract incl. Token
   Studio, Figma Variables, Storybook sub-steps (§1); project `GEMINI.md` for
   project overrides.
@@ -565,6 +566,11 @@ this file on seniks-MacBook-Air.
   PATH quirks and installed tool versions live in per-device docs (see
   opencode-setup `devices/`), never in this file. The universal compaction
   policy itself lives in §2.
+- **First startup on a device wires missing MCPs.** Run `opencode mcp list`
+  and compare with the essential set (`fff`, `ast_grep`, `context7`,
+  `sequential_thinking`, `chrome-devtools`, `rea`) plus each project's
+  required MCPs. Wire missing or broken entries before other work; report
+  auth-gated servers as pending. Hosted remotes still need the owner's yes.
 
 ## 18. The external-repo gate — ← open-source repo (argent #2001 review, hubgan, 2026-11-17)
 
