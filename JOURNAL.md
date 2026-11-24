@@ -302,3 +302,19 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
   `~/.claude/CLAUDE.md`).
 - Verdict: exact quoted diff applied under explicit owner yes. No repo layout
   changed and no mass fan-out — each repo is consulted before its delta lands.
+
+## 2026-11-24 — mcp startup wiring
+
+- Ask: restore missing MCP servers and make first startup fill gaps
+  automatically, with the canonical mandate as the sync source.
+- Did: pinned `ast-grep-mcp@0.0.2` and `@upstash/context7-mcp@4.7.3` to `npx`
+  in `~/.config/opencode/opencode.json`; both answer a JSON-RPC initialize and
+  `opencode mcp list` reports both connected.
+- Did: added the first-startup MCP rule to §15 of `ULTIMATE.md`, then repointed
+  the three load-path symlinks back to this canonical file after `readlink`
+  and `wc -c` showed they had drifted to a harness copy.
+- Verify: `git ls-remote origin refs/heads/main` read back `7b66efe` after push;
+  the mandate now loads from `/Users/s3nik/Desktop/ULTIMATE.md/ULTIMATE.md`.
+- Verdict: `fff`, `ast_grep`, `context7`, `sequential_thinking`,
+  `chrome-devtools` and `rea` are connected; `expo` needs owner auth and
+  `argent` still points at a missing module.
