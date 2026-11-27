@@ -318,3 +318,8 @@ Append-only. Why the mandate reads as it does; entries are never rewritten.
 - Verdict: `fff`, `ast_grep`, `context7`, `sequential_thinking`,
   `chrome-devtools` and `rea` are connected; `expo` needs owner auth and
   `argent` still points at a missing module.
+
+## 2026-11-27 — portfolio README
+
+- Rewrote `README.md` as a portfolio showcase; working run commands preserved from the prior file.
+- Evidence: `readlink -f` printed the same path for all three harness config files; `git log --oneline -12` and the existing `JOURNAL.md` supplied the wiring record.
