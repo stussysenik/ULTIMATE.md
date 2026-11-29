@@ -3,3 +3,9 @@
 - Rewrote `README.md` as a portfolio showcase; working run commands preserved from the prior file.
 - Evidence: `grep -cE '^## .* [←↔] ' ULTIMATE.md` printed `14`; lineage and archive rules read from `ULTIMATE.md` and `CHANGELOG.md`.
 
+## 2026-11-29 — irreversible-change gate
+
+- Added §12 owner gate: announce exact path, size, and contents before any non-recoverable change, then wait for an explicit yes even when the instruction reads broad.
+- Added §16 cache-cleanup row separating regenerable caches from tool environments and stale DB backups.
+- Origin: owner instruction 2026-11-29 after a vague "remove caches and everything" request deleted 78G, including the 30G `opencode.db.bak-20260817` recovery point.
+

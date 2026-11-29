@@ -484,6 +484,13 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
   Scope approval is not publishing approval. The owner writes the PR message;
   the agent may draft it for review but never posts it. Owner instruction
   2026-11-16.
+- **Irreversible changes are an owner gate.** Before any deletion, overwrite,
+  or reset that cannot be undone from the repo or a reinstall, announce the
+  exact path, size, and what it holds, then wait for an explicit yes in that
+  turn. Regenerable caches may be cleared in bulk; recovery points, installed
+  tool environments, and user-created files are never covered by a vague
+  "clean everything" request. Announce even when a prior instruction reads
+  broad. Owner instruction 2026-11-29.
 - **Credit-spending cloud jobs are the one-way door.** Announce before
   running `eas build`, `eas submit`, or any EAS workflow that queues a build
   job — name the command and why, then wait. Read-only EAS queries and
@@ -719,6 +726,7 @@ order. Full gate-by-gate runbook: `earworm/docs/ios-device-build.md`.
 | mcp-node | local MCPs exit 127: `pnpm: failed to exec …/node_modules/node/bin/node: No such file` | pnpm's managed node that PATH's `node` shim targets is gone, so `npx`/`bunx` inherit a dead interpreter; direct start with `/opt/homebrew/bin` prepended succeeds | `pnpm env use --global <ver>` (new: `pnpm runtime set node <ver> -g`), confirm `node --version` and direct stdio start; then `opencode reload` |
 | mcp-stale | `opencode mcp list` keeps reporting `ECONNREFUSED`/`ENOTFOUND` after the network is healthy | the long-running `opencode serve --service` caches MCP state from a network-down window; errors also hit unrelated providers (Modal), while system node `fetch` returns 200/401 | prove reachability with system node `fetch` or `curl` first, then `opencode reload` — reconnects without restarting the shared service |
 | mcp-auth | remote MCP shows `needs authentication`; auth opens a browser but dies `OAuth attempt not found` in a non-interactive shell | OAuth login is owner-only and no credential exists in `auth.json` | owner runs `opencode mcp auth <name>` in a browser-capable session; verify with `opencode mcp list` |
+| cache-cleanup | a vague "remove caches and everything" is taken as approval for 78G of deletion | tool environments (`uv`, `bun`, `npm`, `gradle`, `cargo`) and a stale DB backup are not caches; "everything" named no paths | announce each non-regenerable target with path and size and wait for a yes; clear regenerable caches in bulk, never tool environments or backups on a broad word |
 | sqlite-reseed | after reseeding a libSQL DB one host shows old rows while another shows the new seed | every process holding an open libSQL handle keeps serving the deleted inode — the standalone API and a running Next server each hold one, and the browser has no localStorage state at all | stop and restart EVERY process holding the file before deleting it, reseed, then restart them; check each host's `/tasks` count independently (a stale browser count is a symptom, not the cause); reminder-wall-monorepo 2026-11-22 |
 | oss-wrapper | review says "make the change in rc-select and cut releases" on an antd wrapper fix | the upstream package owns the default; releases need maintainer publish rights | open the upstream PR, reference the wrapper PR and issue, leave the wrapper PR CHANGES_REQUESTED; npm releases stay maintainer-side — open-source/issues/ant-design/ant-design-59630.md |
 | metro-rn | `Unable to resolve module node:buffer` from `@libsql/client/lib-esm/sqlite3.js`; code frame points at `@libsql/core/util` | a shared package barrel re-exports a Node-only driver (libsql) into the React Native graph; the subpath import in the frame resolves fine | import the platform-safe subpath directly — `apps/mobile/src/lib/schema.ts` switched from `@earworm/db` to `@earworm/db/src/schema`; verify with `expo export --platform ios|android`, not just `tsc` |
