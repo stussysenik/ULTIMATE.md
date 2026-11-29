@@ -9,3 +9,9 @@
 - Added §16 cache-cleanup row separating regenerable caches from tool environments and stale DB backups.
 - Origin: owner instruction 2026-11-29 after a vague "remove caches and everything" request deleted 78G, including the 30G `opencode.db.bak-20260817` recovery point.
 
+## 2026-11-29 — cache gate tightened
+
+- Supersedes the bulk-cache exception in the earlier 2026-11-29 irreversible-change gate entry.
+- §12 now requires path, size, contents, and an explicit yes for every deletion target, regenerable caches included; §16 cache-cleanup row updated to match.
+- Owner approved the quoted diff and authorized push in the same turn.
+
