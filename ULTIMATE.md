@@ -276,7 +276,8 @@ exactly one rung, say so out loud.
   `test-driven-development`, `code-review-and-quality`,
   `security-and-hardening`, `documentation-and-adrs`,
   `git-workflow-and-versioning`, `refactoring-ui`, `frontend-design`,
-  `web-quality-audit`; opt-in: `impeccable`, `emil-design-eng`. The rest of
+  `web-quality-audit`; opt-in: `impeccable`, `emil-design-eng`,
+  `socratic-tutor` (Jane Street, ~/.agents/skills). The rest of
   the catalog stays installed and lazily visible.
 - **Subagents only for fan-out.** Dispatch Task/Explore agents for
   genuinely unknown territory or serial-independent work; never to find what

@@ -15,3 +15,8 @@
 - §12 now requires path, size, contents, and an explicit yes for every deletion target, regenerable caches included; §16 cache-cleanup row updated to match.
 - Owner approved the quoted diff and authorized push in the same turn.
 
+
+## 2026-12-06 — socratic-tutor skill
+
+- Installed Jane Street `socratic-tutor` globally: `~/.agents/skills/socratic-tutor/SKILL.md` and `~/.gemini/skills/socratic-tutor/SKILL.md` (source `github.com/janestreet/agent_skills@master`, 102 lines)
+- Added `socratic-tutor` to §7 opt-in list in `ULTIMATE.md` (owner approved quoted diff in turn)
