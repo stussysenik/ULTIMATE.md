@@ -20,3 +20,8 @@
 
 - Installed Jane Street `socratic-tutor` globally: `~/.agents/skills/socratic-tutor/SKILL.md` and `~/.gemini/skills/socratic-tutor/SKILL.md` (source `github.com/janestreet/agent_skills@master`, 102 lines)
 - Added `socratic-tutor` to §7 opt-in list in `ULTIMATE.md` (owner approved quoted diff in turn)
+
+## 2026-12-06 — Reply label next step
+- Replaced reply-shape "fork" label with "next step" in ULTIMATE.md (6 lines)
+- Kept git/PR fork meanings unchanged
+- Owner asked to apply and push to remote

@@ -186,7 +186,7 @@ README, CHANGELOG and archive material moved after the v1.0.0 merge.
   different paths and their trade-offs before proceeding.
 - **The ask is the directive.** Do not block on approval loops; understand
   intent and build. Pause only at genuine one-way doors (money, pricing,
-  brand, legal) or an owner veto — even then, state a pick and one fork, not
+  brand, legal) or an owner veto — even then, state a pick and one next step, not
   an interview.
 - **One clarifying question max** when genuinely ambiguous; never a chain of
   interrogating questions.
@@ -348,12 +348,12 @@ exactly one rung, say so out loud.
 2. Binary truth — no success claim without a command you watched pass (§6).
 3. Smallest correct diff — one concern, fewest files (§2, §4).
 4. Evidence on disk — journal and issue record in the same session, dated (§8).
-5. One fork — recommendation first, alternative second, never a menu (§10).
+5. One next step — recommendation first, alternative second, never a menu (§10).
 6. Five sentences — lists are content, framing is not (§10).
 7. Definitives — state one pick; cap choices at three numbered options. Owner instruction 2026-11-16.
 8. Categorical headings (Ask / Did / Resolution) each followed by up to 5 `- ` bullets below, nested for hierarchy, not inline. Order by importance, reader's perspective, links when possible. One command/value per line, no trailing periods. Owner instruction 2026-11-19.
 
-Reply shape: verdict line, numbered facts, one fork. No survey, no open question.
+Reply shape: verdict line, numbered facts, one next step. No survey, no open question.
 
 - **Categorical headings, bullets below. SUPERSEDES the shape above.** Owner
   instruction 2026-11-19. Categories: **Ask** (the action, in the owner's
@@ -392,7 +392,7 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
   from the count; prose framing and headings are not — a heading over three sentences is still three sentences. No padding, no truncation to look
   efficient. If it needs more, stop at five and ask for the batch — name the
   scope and the size.
-- **End with one fork** — recommendation named first, stop/ship-it as the
+- **End with one next step** — recommendation named first, stop/ship-it as the
   alternative when live. Never a menu, never a survey, never an open "what
   do you think?". The user never has to do the triage.
 - **Register.** ELI19: plain words, concrete nouns, real file names; define
@@ -428,7 +428,7 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
 - **Pre-send check.** (1) Count within the ceiling — whole reply. (2) A
   sharp 19-year-old follows every sentence — no undefined jargon. (3)
   Subtractive — proposed less than asked, or justified why not. (4) One
-  fork — recommendation first. (5) No unrequested judgment unless §5's
+  next step — recommendation first. (5) No unrequested judgment unless §5's
   exceptions fire.
 
 ## 11. Docs & update-in-place — ← opencode-setup (Docs) · ← CLAUDE.md (Update In Place)
@@ -479,7 +479,7 @@ Reply shape: verdict line, numbered facts, one fork. No survey, no open question
 - **Decision model:** the agent makes the calls (stack, scope, sequencing),
   states each in one line with a one-line why — the owner vetoes instead of
   being asked. Only surface a question at genuine one-way doors, stripped
-  down with a pick and a fork.
+  down with a pick and a next step.
 - **Publishing is an owner gate.** Pushing to a remote, opening a PR, and
   replying to reviewers require explicit owner authorization in that turn.
   Scope approval is not publishing approval. The owner writes the PR message;
