@@ -862,6 +862,19 @@ identifier before citing it.
 - **Commands are a contract.** Register in the root manifest, smoke test the
   served surface, and keep README's run table in sync in the same change (§8, §11).
 
+## 23. Evidence-first diagnosis & honest gates — ← this-research (Gemini 4 session, breaking project audit, 2026-12-07)
+
+- **Measure the tree before steering it.** A direction starts as numbers against a named commit: benchmark score, failing gate, worst frame, per-item table. The audit is the argument; taste is not.
+- **A gate that cannot fail is not a gate.** A check true by construction (a convex mean inside its own hull, a bound no input reaches) certifies nothing. Every gate names the failure it would catch and ships a case that trips it.
+- **A cross-check shares no assumption with the thing it checks.** An oracle built from the same model proves only that the model equals itself (a floating particle checking `m(a+g) == m(a+g)`). Independence is the only reason for a second implementation.
+- **An honest FAIL is progress.** Turning a false PASS red is a fix, not a regression: name the broken green, and keep it red until the physics earns it back.
+- **Fixtures test code; real data tests truth.** Synthetic poses catch regressions and never validate physics. Never tune a fixture to chase a gate, and rank data by provenance: calibrated 3D mocap > multi-view > monocular > 2D keypoints > authored splines.
+- **State what is unidentifiable.** Single-view scale, unseen depth, yaw with no cue: name the prior, refuse the guess, and let the number carry the uncertainty.
+- **A dependency beats the language or it does not enter.** Verify what is installed before planning around it; ban wrappers that package one function you can write; licence-gated weights are an adapter, never a requirement.
+- **The spec is the trace.** A direction lands as a change (proposal, design, delta specs, checkable tasks) validated strictly; a task ticks only with evidence.
+- **Test a skill like code, RED → GREEN.** A fresh agent without the skill must fall into the named traps; with it, it must not. No demonstrated behavioral difference means documentation, not a skill.
+- **Scope the now to five.** A build list longer than five items is a backlog wearing a plan's clothes; the rest goes under "not now" with the reason.
+
 ---
 *This mandate is foundational. User instruction overrides it at every level;
 project rules outrank it next; it outranks harness defaults. We are

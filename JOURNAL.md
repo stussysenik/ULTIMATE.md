@@ -25,3 +25,8 @@
 - Replaced reply-shape "fork" label with "next step" in ULTIMATE.md (6 lines)
 - Kept git/PR fork meanings unchanged
 - Owner asked to apply and push to remote
+
+## 2026-12-07 — evidence-first diagnosis
+
+- Added §23 distilled from the Gemini 4 session on the breaking project: measure before steering, a gate that cannot fail is not a gate, cross-checks share no assumption, honest FAIL is progress, fixtures vs real data, unidentifiable geometry, dependency discipline, spec as trace, RED→GREEN skills, five-item scope.
+- Owner asked for the update in turn ("update your ultimate.md"); appended only, no existing rule text changed.
