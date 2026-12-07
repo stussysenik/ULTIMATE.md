@@ -318,6 +318,12 @@ exactly one rung, say so out loud.
 - **Commits are three words** — `type(scope): three lowercase words`, no
   body, naming what is now true. If three words cannot describe it, it is
   two commits. Trailers allowed. Never rewrite a SHA cited in a ledger.
+- **Commit before overwrite.** Before regenerating or replacing an existing
+  file (PDF, export, generated report, snapshot), commit the current version
+  first. An uncommitted file has no version; overwriting it destroys the
+  only copy. Mocks and design explorations get a new file/folder by default;
+  overwrite an existing mock only when the owner explicitly asks to iterate
+  on that one.
 - **Push finished work, then read it back.** At the end of a task, push the
   committed change to the remote default branch. A local-only commit is not
   saved for a shared repo. Silence is not proof: verify the new tip with
