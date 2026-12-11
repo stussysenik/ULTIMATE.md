@@ -864,7 +864,11 @@ identifier before citing it.
   build credit without owner yes (§12); device signing stays owner-side.
 - **Ctrl+C releases the port.** Dev commands own their whole process tree: forward
   SIGINT to descendants and let terminal close tear them down. Prove it with
-  `lsof -ti tcp:<port>` — no output means the listener is gone.
+  `lsof -ti tcp:<port>` — no output means the listener is gone. This is automatic
+  and global: every project's dev command stops its localhost server on Ctrl+C, so
+  no server is left running. A project whose dev command leaves a listener behind
+  is a defect fixed in that project; older projects get the treatment as they are
+  touched.
 - **Commands are a contract.** Register in the root manifest, smoke test the
   served surface, and keep README's run table in sync in the same change (§8, §11).
 
@@ -880,6 +884,12 @@ identifier before citing it.
 - **The spec is the trace.** A direction lands as a change (proposal, design, delta specs, checkable tasks) validated strictly; a task ticks only with evidence.
 - **Test a skill like code, RED → GREEN.** A fresh agent without the skill must fall into the named traps; with it, it must not. No demonstrated behavioral difference means documentation, not a skill.
 - **Scope the now to five.** A build list longer than five items is a backlog wearing a plan's clothes; the rest goes under "not now" with the reason.
+
+## 24. Git discipline (project rule)
+
+- **Use git often.** Commit small, verifiable checkpoints as you go; a change not committed is stale. Prefer many small commits over one large dump.
+- **Before any major file re-structuring / large reorganization** (moving, renaming, or deleting files across directories; mass moves; repo reshapes; folder refactors): (a) run `git status` and know the starting state; (b) commit or stash unrelated WIP first (or work on a branch) so the restructure diff is reviewable; (c) do restructuring in logical steps and commit after each step using three-word commits per house style (§8); (d) never perform a huge uncommitted restructure in one go; (e) after restructuring run `git status` and `git diff --stat` and verify nothing unintended moved/deleted. If in doubt, checkpoint first.
+- This rule is mandatory in this repo. Follow it.
 
 ---
 *This mandate is foundational. User instruction overrides it at every level;

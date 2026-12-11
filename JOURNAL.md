@@ -30,3 +30,8 @@
 
 - Added §23 distilled from the Gemini 4 session on the breaking project: measure before steering, a gate that cannot fail is not a gate, cross-checks share no assumption, honest FAIL is progress, fixtures vs real data, unidentifiable geometry, dependency discipline, spec as trace, RED→GREEN skills, five-item scope.
 - Owner asked for the update in turn ("update your ultimate.md"); appended only, no existing rule text changed.
+
+## 2026-12-11 — Ctrl+C stops the server
+
+- §22: the Ctrl+C rule is now automatic and global — every project's dev command stops its localhost server on Ctrl+C so none is left running; a project that leaves a listener behind is a defect fixed in that project, and older projects get the treatment as they are touched.
+- Owner asked for the rule in turn ("make sure globally to set an automatic rule in ultimate.md that ctrl + c will also turn off the server localhost in all projects").
