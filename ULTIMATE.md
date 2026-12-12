@@ -824,6 +824,10 @@ identifier before citing it.
   turn's `reasoning_content` must be passed back or the API returns 400.
   Preserve reasoning state through the whole loop; a lost trace is a broken
   contract.
+- **Trace before action, compress to evidence.** Before a risky or multi-step
+  move, emit a short explicit plan (what, why, proof) then act; after, keep
+  only the evidence and the decision. The trace is working memory, not the
+  deliverable.
 - **Specialize, then consolidate.** Post-training runs SFT → RL (GRPO) →
   on-policy distillation: cultivate domain experts independently, then fold
   them into one model. Build depth in isolation, integrate once.
