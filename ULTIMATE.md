@@ -820,6 +820,12 @@ identifier before citing it.
 - **Budget thinking to the stakes.** Effort is controllable (non-think / high /
   max; integer 1–100 on V4.1), high by default. Fast path for routine work,
   max for boundary problems.
+- **A dial is a map, not the ladder.** The effort names a caller sees remap
+  onto a smaller internal set (`minimal`/`low` → `low`, `medium`/`high`/`xhigh`
+  → `high`, `max`/`ultra` → `max`). Name both sides of every dial.
+- **Silent ignore is a contract hole.** Thinking mode drops `temperature` and
+  the penalty knobs without an error. Surface what is ignored instead of
+  discarding it.
 - **Never drop the trace across tool loops.** With tools present, every prior
   turn's `reasoning_content` must be passed back or the API returns 400.
   Preserve reasoning state through the whole loop; a lost trace is a broken
